@@ -866,6 +866,484 @@
     .trainer-badge-tag.guest {
       background: #4ade80;
     }
+
+    /* TOP-RIGHT FLOATING ACTION STACK (SOUND, REFOCUS, ZONES) */
+    .floating-map-controls {
+      position: absolute;
+      top: 78px;
+      right: 14px;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .map-fab-btn {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255,255,255,0.22);
+      color: white;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .map-fab-btn:hover {
+      transform: scale(1.1);
+      border-color: var(--nyc-yellow);
+    }
+
+    .resource-badge.cash {
+      border-color: rgba(74, 222, 128, 0.5);
+      color: #4ade80;
+    }
+
+    /* LOCKED ZONE MARKER */
+    .zone-lock-marker {
+      background: rgba(18, 19, 22, 0.92);
+      border: 2px solid var(--nyc-red);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+      cursor: pointer;
+    }
+
+    /* ENCOUNTER BAIT SELECTOR WRAP */
+    .pizza-ammo-select {
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 94vw;
+      gap: 8px;
+    }
+
+    .ammo-pill {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+    }
+
+    .ammo-pill.empty {
+      opacity: 0.4;
+    }
+
+    /* POPUP MINI-GAME OVERLAY */
+    #minigame-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(10, 11, 14, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: gateFadeIn 0.2s ease-out;
+    }
+
+    .minigame-card {
+      background: #181b22;
+      border: 2.5px solid var(--nyc-yellow);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 420px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .mg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mg-title {
+      font-family: 'Bungee', cursive;
+      font-size: 1rem;
+      color: var(--nyc-yellow);
+      text-align: left;
+    }
+
+    .mg-timer {
+      background: rgba(238, 53, 46, 0.2);
+      border: 1.5px solid var(--nyc-red);
+      color: #ff8b88;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      min-width: 68px;
+    }
+
+    .mg-desc {
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    .mg-assist-badge {
+      background: rgba(74, 222, 128, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.4);
+      color: #4ade80;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+
+    /* Mini-Game 1: Catch the Rat Arena */
+    .mg-chase-arena {
+      position: relative;
+      height: 220px;
+      background: radial-gradient(circle, #2a2f3a 0%, #14171d 100%);
+      border: 2px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: crosshair;
+    }
+
+    .mg-chase-rat {
+      position: absolute;
+      font-size: 2.8rem;
+      cursor: pointer;
+      user-select: none;
+      transition: left 0.22s ease-out, top 0.22s ease-out, transform 0.1s;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+      padding: 6px;
+    }
+
+    .mg-chase-rat:active {
+      transform: scale(0.8);
+    }
+
+    /* Mini-Game 2: Word Hunt Grid */
+    .mg-word-targets {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mg-word-chip {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    .mg-word-chip.found {
+      background: rgba(0, 147, 60, 0.35);
+      border-color: #4ade80;
+      color: #4ade80;
+      text-decoration: line-through;
+    }
+
+    .mg-word-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      max-width: 290px;
+      margin: 0 auto;
+    }
+
+    .mg-letter-cell {
+      aspect-ratio: 1;
+      background: #252a34;
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.1s;
+    }
+
+    .mg-letter-cell.selected {
+      background: var(--nyc-yellow);
+      color: #121316;
+      border-color: #fff;
+      transform: scale(1.06);
+    }
+
+    .mg-letter-cell.found {
+      background: var(--nyc-green);
+      color: #fff;
+      border-color: #4ade80;
+    }
+
+    .mg-letter-cell.hint {
+      border-color: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+    }
+
+    /* Mini-Game 3: Trivia */
+    .mg-trivia-q {
+      background: rgba(255,255,255,0.06);
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .mg-trivia-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mg-trivia-btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mg-trivia-btn:hover:not(:disabled) {
+      border-color: var(--nyc-yellow);
+      background: rgba(252, 204, 10, 0.16);
+    }
+
+    .mg-trivia-btn:disabled {
+      opacity: 0.3;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    /* Mini-Game 4: Quick-Click Battle */
+    .mg-battle-bar-wrap {
+      width: 100%;
+      height: 22px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+
+    .mg-battle-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fccc0a, #ff6319, #00933c);
+      transition: width 0.08s ease-out;
+    }
+
+    .mg-battle-tap-btn {
+      padding: 18px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(135deg, #fccc0a, #ff6319);
+      color: #121316;
+      font-family: 'Bungee', cursive;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 99, 25, 0.4);
+      transition: transform 0.06s;
+    }
+
+    .mg-battle-tap-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* Mini-Game 5: Clean the Streets */
+    .mg-clean-arena {
+      position: relative;
+      height: 215px;
+      background: linear-gradient(180deg, #272b33 0%, #1d2026 100%);
+      border: 2px dashed rgba(255,255,255,0.18);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .mg-trash-item {
+      position: absolute;
+      font-size: 2.2rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s, opacity 0.15s;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+    }
+
+    .mg-trash-item:hover {
+      transform: scale(1.18);
+    }
+
+    /* STORE & ZONES CARDS */
+    .store-list, .zones-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 30px;
+    }
+
+    .store-item {
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .store-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .store-icon {
+      font-size: 2.3rem;
+    }
+
+    .store-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #fff;
+    }
+
+    .rarity-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 8px;
+      margin-left: 6px;
+      text-transform: uppercase;
+    }
+
+    .rarity-Common { background: #4b5563; color: #fff; }
+    .rarity-Uncommon { background: #00933c; color: #fff; }
+    .rarity-Rare { background: #0039a6; color: #fff; }
+    .rarity-Epic { background: #9333ea; color: #fff; }
+    .rarity-Legendary { background: #fccc0a; color: #121316; }
+
+    .store-desc {
+      font-size: 0.76rem;
+      color: #aaa;
+      margin-top: 2px;
+    }
+
+    .buy-btn {
+      background: var(--nyc-green);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      white-space: nowrap;
+      transition: transform 0.1s;
+    }
+
+    .buy-btn:hover:not(:disabled) {
+      transform: scale(1.05);
+    }
+
+    .buy-btn:disabled {
+      background: #374151;
+      color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    /* TUTORIAL MODAL */
+    #tutorial-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9500;
+      background: rgba(10, 11, 14, 0.88);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .tutorial-card {
+      background: #181a20;
+      border: 2px solid var(--nyc-yellow);
+      border-radius: 24px;
+      max-width: 440px;
+      width: 100%;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tut-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tut-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .tut-dot.active {
+      width: 22px;
+      border-radius: 6px;
+      background: var(--nyc-yellow);
+    }
+
+    .tut-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .tut-skip-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #bbb;
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+
+    .tut-skip-btn:hover {
+      color: #fff;
+      border-color: #fff;
+    }
   </style>
 </head>
 <body>
@@ -937,25 +1415,33 @@
       </div>
 
       <div class="hud-resources">
+        <div class="resource-badge cash" title="Street Cash (Spend in Store)">
+          <span>💵</span>
+          <span>$<span id="money-count">50</span></span>
+        </div>
         <div class="resource-badge" title="Plain Pizza Slices">
           <span>🍕</span>
-          <span id="pizza-count">25</span>
+          <span id="pizza-count">20</span>
         </div>
-        <div class="resource-badge" title="Bacon Egg & Cheeses (Ultra Bait)">
+        <div class="resource-badge" title="Special / Rare Baits Owned">
           <span>🥪</span>
-          <span id="bec-count">5</span>
+          <span id="rare-bait-count">3</span>
         </div>
       </div>
     </div>
 
-    <!-- AUDIO TOGGLE -->
-    <button class="sound-btn" onclick="toggleAudio()" title="Sound FX">🔊</button>
+    <!-- TOP-RIGHT FLOATING CONTROLS (AUDIO, REFOCUS, ZONES) -->
+    <div class="floating-map-controls">
+      <button class="map-fab-btn sound-btn" onclick="toggleAudio()" title="Toggle Sound FX">🔊</button>
+      <button class="map-fab-btn" onclick="refocusPlayer()" title="Refocus on Player Icon">🎯</button>
+      <button class="map-fab-btn" onclick="openZonesModal()" title="NYC Zones & Rank Unlocks">🗺️</button>
+    </div>
 
     <!-- BOTTOM HUD CONTROLS -->
     <div class="bottom-hud">
-      <div class="location-banner">
-        <span>📍 NYC Subsurface Radar:</span>
-        <strong id="cur-neighborhood">Times Square - 42nd St</strong>
+      <div class="location-banner" onclick="openZonesModal()" style="cursor:pointer;" title="Click to view NYC Zone Unlocks">
+        <span>📍 NYC Radar:</span>
+        <strong id="cur-neighborhood">Times Sq - 42nd St</strong>
       </div>
 
       <div class="nav-buttons">
@@ -966,12 +1452,17 @@
 
         <button class="hud-btn primary-btn" onclick="triggerRadarScan()">
           <span class="btn-icon">📡</span>
-          <span class="btn-label">Scan Trash</span>
+          <span class="btn-label">Scan</span>
         </button>
 
         <button class="hud-btn" onclick="openTrashStopModal()">
           <span class="btn-icon">🗑️</span>
-          <span class="btn-label">Can Stop</span>
+          <span class="btn-label">Trash Can</span>
+        </button>
+
+        <button class="hud-btn" onclick="openStoreModal()">
+          <span class="btn-icon">🛒</span>
+          <span class="btn-label">Store</span>
         </button>
       </div>
     </div>
@@ -979,13 +1470,19 @@
     <!-- TOAST NOTIFICATION -->
     <div id="action-toast">Captured Master Splinter! +150 XP</div>
 
-    <!-- CATCH / ENCOUNTER ENCOUNTER SCREEN -->
+    <!-- CATCH / ENCOUNTER SCREEN -->
     <div id="catch-screen">
       <div class="catch-header">
         <button class="run-away-btn" onclick="escapeEncounter()">🏃 RUN AWAY</button>
-        <div class="resource-badge">
-          <span>🍕</span>
-          <span id="encounter-pizza-left">25</span>
+        <div style="display:flex; gap:8px;">
+          <div class="resource-badge cash">
+            <span>💵</span>
+            <span>$<span id="encounter-money-left">50</span></span>
+          </div>
+          <div class="resource-badge">
+            <span id="encounter-bait-badge-icon">🍕</span>
+            <span id="encounter-bait-left">20</span>
+          </div>
         </div>
       </div>
 
@@ -1005,19 +1502,44 @@
       </div>
 
       <div class="throw-area">
-        <div class="pizza-ammo-select">
-          <div class="ammo-pill active" id="ammo-pizza" onclick="selectBait('pizza')">
-            <span>🍕 Regular Slice</span>
-          </div>
-          <div class="ammo-pill" id="ammo-bec" onclick="selectBait('bec')">
-            <span>🥪 BEC (Master Bait)</span>
-          </div>
+        <div class="pizza-ammo-select" id="ammo-select-list">
+          <!-- Rendered dynamically by JS for all 5 bait types -->
         </div>
 
         <div class="throw-ball-wrapper" id="throw-ball" onclick="throwBait()">
           <div class="throw-projectile" id="projectile-icon">🍕</div>
         </div>
-        <div class="throw-guide-hint">TAP THE PIZZA TO FLING & FEED!</div>
+        <div class="throw-guide-hint">TAP THE BAIT TO START MINI-GAME & CATCH!</div>
+      </div>
+    </div>
+
+    <!-- POPUP MINI-GAME OVERLAY -->
+    <div id="minigame-overlay">
+      <div class="minigame-card" id="minigame-card">
+        <div class="mg-header">
+          <div class="mg-title" id="mg-title">🎯 CATCH THE RAT</div>
+          <div class="mg-timer" id="mg-timer">10.0s</div>
+        </div>
+        <div class="mg-desc" id="mg-desc">Tap the darting rat 3 times before it escapes!</div>
+        <div class="mg-assist-badge" id="mg-assist-badge" style="display:none;"></div>
+        <div id="mg-body"></div>
+      </div>
+    </div>
+
+    <!-- TUTORIAL OVERLAY (SKIPPABLE) -->
+    <div id="tutorial-overlay">
+      <div class="tutorial-card">
+        <div style="font-size: 3.2rem;" id="tut-icon">🗺️</div>
+        <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow); font-size: 1.2rem;" id="tut-title">WELCOME TO NYC PATROL</h2>
+        <p style="color: #d1d5db; font-size: 0.9rem; line-height: 1.5;" id="tut-text"></p>
+        <div class="tut-dots" id="tut-dots"></div>
+        <div class="tut-actions">
+          <button class="tut-skip-btn" onclick="skipTutorial()">Skip Tutorial</button>
+          <div style="display:flex; gap:8px;">
+            <button class="tut-skip-btn" id="tut-prev-btn" onclick="prevTutorialStep()" style="display:none;">Back</button>
+            <button class="btn-gate-primary" style="width:auto; padding:10px 20px; font-size:0.85rem;" id="tut-next-btn" onclick="nextTutorialStep()">Next</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1034,6 +1556,38 @@
       </div>
     </div>
 
+    <!-- BODEGA STORE MODAL -->
+    <div class="modal-sheet" id="store-sheet">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🛒</span> BODEGA BAIT STORE
+        </div>
+        <button class="close-sheet-btn" onclick="closeSheet('store-sheet')">✕</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(74,222,128,0.12); border:1px solid rgba(74,222,128,0.35); border-radius:14px; padding:12px 16px; margin-bottom:16px;">
+        <span style="font-size:0.9rem; color:#d1d5db;">Your Street Cash:</span>
+        <strong style="font-size:1.25rem; color:#4ade80;">💵 $<span id="store-money-balance">50</span></strong>
+      </div>
+      <p style="font-size:0.82rem; color:#aaa; margin-bottom:14px;">Rare baits give bonus time & special assists during Catch Mini-Games. Trash cans rarely drop these!</p>
+      <div class="store-list" id="store-items-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+    <!-- NYC ZONES & RANKS MODAL -->
+    <div class="modal-sheet" id="zones-sheet">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span>🗺️</span> NYC ZONES & RANKS
+        </div>
+        <button class="close-sheet-btn" onclick="closeSheet('zones-sheet')">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:#bbb; margin-bottom:16px;">Level up by catching rats to raise your Exterminator Rank and unlock new NYC boroughs & high-CP spawns!</p>
+      <div class="zones-list" id="zones-list">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
     <!-- TRASH CAN STOP MODAL -->
     <div class="modal-sheet" id="stop-sheet">
       <div class="modal-header">
@@ -1045,7 +1599,7 @@
       <div style="text-align: center; padding: 30px 10px;">
         <div style="font-size: 6rem; margin-bottom: 20px; animation: bounce-bin 2s infinite;">🗑️</div>
         <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow); margin-bottom: 8px;" id="trash-stop-name">42nd St Garbage Can</h2>
-        <p style="color: #aaa; margin-bottom: 24px;">Spin the compost and rummage through the city trash bags to restock your baits!</p>
+        <p style="color: #aaa; margin-bottom: 24px;">Rummage for common 🍕 Pizza Slices & loose coins. Rare items like Bagels or BECs are much harder to find here—visit the 🛒 Store for guaranteed rare baits!</p>
         <button class="hud-btn primary-btn" style="width: auto; padding: 12px 36px; border-radius: 30px; margin: 0 auto; font-size: 1.1rem;" onclick="spinTrashCan()">
           RUMMAGE FOR FOOD!
         </button>
@@ -1060,12 +1614,16 @@
         </div>
         <button class="close-sheet-btn" onclick="closeSheet('profile-sheet')">✕</button>
       </div>
-      <div style="text-align: center; padding: 20px;">
-        <div style="font-size: 5rem; margin-bottom: 10px;">🦺</div>
-        <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow);" id="profile-title">CHIEF SANITATION INSPECTOR</h2>
-        <p style="color: #aaa; margin-bottom: 20px;">Patrolling all 5 NYC Boroughs</p>
+      <div style="text-align: center; padding: 14px;">
+        <div style="font-size: 4.5rem; margin-bottom: 8px;">🦺</div>
+        <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow);" id="profile-title">ROOKIE EXTERMINATOR</h2>
+        <p style="color: #aaa; margin-bottom: 18px;" id="profile-rank-sub">LVL 1 • Patrolling NYC</p>
         
-        <div style="background: rgba(255,255,255,0.05); padding: 18px; border-radius: 16px; margin-bottom: 20px; text-align: left;">
+        <div style="background: rgba(255,255,255,0.05); padding: 18px; border-radius: 16px; margin-bottom: 16px; text-align: left;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Street Cash:</span>
+            <strong id="stat-money" style="color: #4ade80;">$50</strong>
+          </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
             <span>Total Captured:</span>
             <strong id="stat-total-caught" style="color: var(--nyc-green);">0</strong>
@@ -1075,7 +1633,7 @@
             <strong id="stat-species-discovered" style="color: var(--nyc-yellow);">0 / 12</strong>
           </div>
           <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-            <span>Total Pizza Thrown:</span>
+            <span>Total Baits Thrown:</span>
             <strong id="stat-pizza-thrown" style="color: var(--nyc-orange);">0</strong>
           </div>
           <div style="display: flex; justify-content: space-between;">
@@ -1084,7 +1642,19 @@
           </div>
         </div>
 
-        <button class="run-away-btn" style="width: 100%; padding: 12px;" onclick="closeSheet('profile-sheet')">CLOSE BADGE</button>
+        <!-- STREET RISK PENALTY OPTION -->
+        <div style="background: rgba(238,53,46,0.1); border: 1px solid rgba(238,53,46,0.35); padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center; text-align:left; gap:10px;">
+          <div>
+            <div style="font-weight:700; font-size:0.9rem; color:#ff8b88;">⚠️ Street Risk Penalties</div>
+            <div style="font-size:0.75rem; color:#ccc;">If a catch fails, rats steal $, extra bait & XP!</div>
+          </div>
+          <button id="risk-toggle-btn" class="switch-user-btn" style="padding:7px 14px; font-size:0.8rem;" onclick="toggleRiskPenalty()">ON</button>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+          <button class="run-away-btn" style="flex:1; padding: 12px;" onclick="replayTutorial()">📖 TUTORIAL</button>
+          <button class="run-away-btn" style="flex:1; padding: 12px;" onclick="closeSheet('profile-sheet')">CLOSE</button>
+        </div>
       </div>
     </div>
 
@@ -1135,6 +1705,33 @@
     window.gameUser = null; // { uid, name, photo, isGuest }
 
     // Expose Firebase helpers globally for game integration
+    window.syncProfileToFirestore = async function(playerState) {
+      try {
+        const u = window.gameUser;
+        if (u && !u.isGuest && u.uid) {
+          const userRef = doc(db, "ratemon_profiles", u.uid);
+          await setDoc(userRef, {
+            name: u.name,
+            lastPlayed: serverTimestamp(),
+            trainerLvl: playerState.trainerLvl,
+            trainerXp: playerState.trainerXp,
+            money: playerState.money,
+            pizzaCount: playerState.pizzaCount,
+            bagelCount: playerState.bagelCount,
+            becCount: playerState.becCount,
+            brieCount: playerState.brieCount,
+            platterCount: playerState.platterCount,
+            stealPenaltyEnabled: playerState.stealPenaltyEnabled,
+            tutorialSeen: playerState.tutorialSeen,
+            stats: playerState.stats,
+            caughtRats: playerState.caughtRats
+          }, { merge: true });
+        }
+      } catch (err) {
+        console.warn("Firestore profile sync notice:", err.message);
+      }
+    };
+
     window.recordCatchToFirestore = async function(rat, playerState) {
       try {
         const u = window.gameUser;
@@ -1156,19 +1753,7 @@
         });
 
         // 2. If logged in account, sync progress document
-        if (u && !u.isGuest && u.uid) {
-          const userRef = doc(db, "ratemon_profiles", u.uid);
-          await setDoc(userRef, {
-            name: u.name,
-            lastPlayed: serverTimestamp(),
-            trainerLvl: playerState.trainerLvl,
-            trainerXp: playerState.trainerXp,
-            pizzaCount: playerState.pizzaCount,
-            becCount: playerState.becCount,
-            stats: playerState.stats,
-            caughtRats: playerState.caughtRats
-          }, { merge: true });
-        }
+        await window.syncProfileToFirestore(playerState);
       } catch (err) {
         console.warn("Firestore catch logging notice:", err.message);
       }
@@ -1238,6 +1823,7 @@
       updateUserDisplay();
       closeGateModal();
       if (window.showToast) window.showToast(`Welcome, ${name}! Patrol active.`);
+      if (window.maybeShowTutorial) window.maybeShowTutorial();
     }
 
     enterAsGuestBtn.addEventListener('click', enterAsGuest);
@@ -1306,6 +1892,7 @@
         } catch (e) {
           console.warn("Could not load cloud save:", e);
         }
+        if (window.maybeShowTutorial) window.maybeShowTutorial();
       } else {
         // If no user and no guest, keep gate open
         const existingGuest = sessionStorage.getItem('ratemon_guest_name');
@@ -1318,6 +1905,7 @@
           };
           updateUserDisplay();
           closeGateModal();
+          if (window.maybeShowTutorial) window.maybeShowTutorial();
         } else {
           openGateModal();
         }
@@ -1469,15 +2057,109 @@
       { name: "Astoria Ditmars", lat: 40.7750, lng: -73.9120 }
     ];
 
+    /* NYC ZONES & RANK UNLOCK SYSTEM */
+    const NYC_ZONES = [
+      {
+        id: "midtown",
+        name: "Midtown & Union Square",
+        reqLvl: 1,
+        rank: "Rookie Exterminator",
+        center: [40.7535, -73.9855],
+        bounds: [[40.733, -74.015], [40.770, -73.960]],
+        desc: "Starter subway patrol around Times Sq, Herald Sq, Grand Central & Union Sq.",
+        match: (lat, lng) => lat >= 40.733 && lat <= 40.770 && lng >= -74.015 && lng <= -73.960
+      },
+      {
+        id: "downtown",
+        name: "Lower Manhattan & Chinatown",
+        reqLvl: 2,
+        rank: "Subway Scout",
+        center: [40.7185, -73.9980],
+        bounds: [[40.700, -74.022], [40.733, -73.972]],
+        desc: "SoHo, Washington Sq, Canal St & Financial District—home to Sensei of Canal St!",
+        match: (lat, lng) => lat >= 40.700 && lat < 40.733 && lng >= -74.022 && lng <= -73.972
+      },
+      {
+        id: "brooklyn",
+        name: "Brooklyn & Williamsburg",
+        reqLvl: 3,
+        rank: "Bodega Regular",
+        center: [40.7120, -73.9520],
+        bounds: [[40.640, -73.972], [40.738, -73.880]],
+        desc: "Cross the East River for Bedford Ave & Bodega Kingpin turf.",
+        match: (lat, lng) => (lat >= 40.640 && lat <= 40.738 && lng > -73.972 && lng <= -73.880) || (lat >= 40.640 && lat < 40.700 && lng >= -74.022 && lng <= -73.880)
+      },
+      {
+        id: "uptown",
+        name: "Central Park & Harlem",
+        reqLvl: 4,
+        rank: "Borough Patrol",
+        center: [40.7960, -73.9550],
+        bounds: [[40.770, -74.000], [40.845, -73.925]],
+        desc: "Patrol Central Park trails & Harlem chopped-cheese territory.",
+        match: (lat, lng) => lat > 40.770 && lat <= 40.845 && lng >= -74.000 && lng <= -73.925
+      },
+      {
+        id: "outer",
+        name: "Queens, Bronx & Outer Grid",
+        reqLvl: 5,
+        rank: "Chief Exterminator",
+        center: [40.7750, -73.9120],
+        bounds: [[40.738, -73.925], [40.855, -73.820]],
+        desc: "Master rank territory! Third-Rail Surfers & Sewer Behemoths roam here.",
+        match: (lat, lng) => lat >= 40.635 && lat <= 40.860 && lng >= -74.035 && lng <= -73.815
+      }
+    ];
+
+    const NYC_MAX_GRID = {
+      south: 40.635,
+      west: -74.035,
+      north: 40.860,
+      east: -73.815
+    };
+
+    /* BAIT & STORE CATALOG */
+    const BAITS = [
+      { id: 'pizza',   field: 'pizzaCount',   name: 'Dollar Slice',        icon: '🍕', price: 8,   rarity: 'Common',    timeBonus: 0, assistLevel: 0, desc: 'Standard NYC slice. No extra mini-game assist.' },
+      { id: 'bagel',   field: 'bagelCount',   name: 'Everything Bagel',    icon: '🥯', price: 18,  rarity: 'Uncommon',  timeBonus: 2, assistLevel: 1, desc: '+2s mini-game time & lighter challenge.' },
+      { id: 'bec',     field: 'becCount',     name: 'Bacon Egg & Cheese',  icon: '🥪', price: 35,  rarity: 'Rare',      timeBonus: 4, assistLevel: 2, desc: '+4s timer & strong mini-game assist!' },
+      { id: 'brie',    field: 'brieCount',    name: 'Truffle Brie',        icon: '🧀', price: 75,  rarity: 'Epic',      timeBonus: 6, assistLevel: 3, desc: '+6s timer & major assist (highlights/clears).' },
+      { id: 'platter', field: 'platterCount', name: 'Golden Halal Platter',icon: '👑', price: 150, rarity: 'Legendary', timeBonus: 8, assistLevel: 4, desc: 'Legendary bait! +8s, max assist & 2x Cash!' }
+    ];
+
+    const XP_THRESHOLDS = [0, 150, 350, 650, 1000, 1450, 2000];
+    function getLevelForXp(xp) {
+      if (xp >= 2000) return 6 + Math.floor((xp - 2000) / 500);
+      for (let i = XP_THRESHOLDS.length - 1; i >= 0; i--) {
+        if (xp >= XP_THRESHOLDS[i]) return i + 1;
+      }
+      return 1;
+    }
+
+    function getRankTitle(lvl) {
+      if (lvl <= 1) return "Rookie Exterminator";
+      if (lvl === 2) return "Subway Scout";
+      if (lvl === 3) return "Bodega Regular";
+      if (lvl === 4) return "Borough Patrol";
+      if (lvl === 5) return "Chief Exterminator";
+      return "NYC Subway Legend";
+    }
+
     /* GAME STATE */
     const state = {
-      playerPos: { lat: 40.7580, lng: -73.9855 }, // Starts in Times Sq
+      playerPos: { lat: 40.7580, lng: -73.9855 },
+      money: 50,
       pizzaCount: 20,
-      becCount: 3,
-      selectedBait: 'pizza', // 'pizza' or 'bec'
-      trainerLvl: 4,
-      trainerXp: 650,
-      caughtRats: {}, // species_id -> { count, maxCp }
+      bagelCount: 1,
+      becCount: 2,
+      brieCount: 0,
+      platterCount: 0,
+      selectedBait: 'pizza',
+      trainerLvl: 1,
+      trainerXp: 0,
+      stealPenaltyEnabled: true,
+      tutorialSeen: false,
+      caughtRats: {},
       activeEncounter: null,
       stats: {
         totalCaught: 0,
@@ -1488,16 +2170,23 @@
       mapMarkers: {
         player: null,
         rats: [],
-        trashStops: []
+        trashStops: [],
+        zoneLayers: []
       }
     };
 
     // Load persisted state if exists
     try {
-      const saved = localStorage.getItem('ratemon_save_v1');
+      const saved = localStorage.getItem('ratemon_save_v2');
       if (saved) {
-        const parsed = JSON.parse(saved);
-        Object.assign(state, parsed);
+        Object.assign(state, JSON.parse(saved));
+      } else {
+        const legacy = localStorage.getItem('ratemon_save_v1');
+        if (legacy) {
+          const parsed = JSON.parse(legacy);
+          Object.assign(state, parsed);
+          state.trainerLvl = getLevelForXp(state.trainerXp || 0);
+        }
       }
     } catch (e) {
       console.log('Using fresh game state');
@@ -1505,32 +2194,59 @@
 
     function saveState() {
       try {
-        localStorage.setItem('ratemon_save_v1', JSON.stringify({
+        localStorage.setItem('ratemon_save_v2', JSON.stringify({
+          money: state.money,
           pizzaCount: state.pizzaCount,
+          bagelCount: state.bagelCount,
           becCount: state.becCount,
+          brieCount: state.brieCount,
+          platterCount: state.platterCount,
           trainerLvl: state.trainerLvl,
           trainerXp: state.trainerXp,
+          stealPenaltyEnabled: state.stealPenaltyEnabled,
+          tutorialSeen: state.tutorialSeen,
           caughtRats: state.caughtRats,
           stats: state.stats
         }));
       } catch (e) {}
     }
 
-    // Expose cloud save loader
     window.loadCloudSave = function(cloudData) {
       if (!cloudData) return;
-      if (cloudData.trainerLvl) state.trainerLvl = cloudData.trainerLvl;
-      if (cloudData.trainerXp) state.trainerXp = cloudData.trainerXp;
+      if (cloudData.trainerXp !== undefined) state.trainerXp = cloudData.trainerXp;
+      state.trainerLvl = cloudData.trainerLvl || getLevelForXp(state.trainerXp);
+      if (cloudData.money !== undefined) state.money = cloudData.money;
       if (cloudData.pizzaCount !== undefined) state.pizzaCount = cloudData.pizzaCount;
+      if (cloudData.bagelCount !== undefined) state.bagelCount = cloudData.bagelCount;
       if (cloudData.becCount !== undefined) state.becCount = cloudData.becCount;
+      if (cloudData.brieCount !== undefined) state.brieCount = cloudData.brieCount;
+      if (cloudData.platterCount !== undefined) state.platterCount = cloudData.platterCount;
+      if (cloudData.stealPenaltyEnabled !== undefined) state.stealPenaltyEnabled = cloudData.stealPenaltyEnabled;
+      if (cloudData.tutorialSeen !== undefined) state.tutorialSeen = cloudData.tutorialSeen;
       if (cloudData.stats) Object.assign(state.stats, cloudData.stats);
       if (cloudData.caughtRats) Object.assign(state.caughtRats, cloudData.caughtRats);
       saveState();
       updateHud();
+      renderZoneOverlays();
       showToast("☁️ Loaded game progress from Firestore!");
     };
 
-    /* SYNTHESIZED SOUND FX (Web Audio API - No external mp3 required) */
+    function getBaitObj(id) {
+      return BAITS.find(b => b.id === id) || BAITS[0];
+    }
+
+    function getBaitCount(id) {
+      return state[getBaitObj(id).field] || 0;
+    }
+
+    function changeBaitCount(id, delta) {
+      const f = getBaitObj(id).field;
+      state[f] = Math.max(0, (state[f] || 0) + delta);
+    }
+
+    /* ==========================================================
+       DYNAMIC SYNTHESIZED SOUND ENGINE (Web Audio API)
+       ========================================================== */
     const AudioEngine = {
       ctx: null,
       init() {
@@ -1538,91 +2254,274 @@
           const AudioContext = window.AudioContext || window.webkitAudioContext;
           this.ctx = new AudioContext();
         }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
       },
-      playPop() {
+      tone(freqStart, freqEnd, dur, type = 'sine', vol = 0.2, delay = 0) {
         if (!state.soundEnabled) return;
         this.init();
+        const t = this.ctx.currentTime + delay;
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(320, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(700, this.ctx.currentTime + 0.1);
-        gain.gain.setValueAtTime(0.3, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.12);
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, t);
+        if (freqEnd !== freqStart) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), t + dur);
+        }
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
         osc.connect(gain);
         gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.12);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
       },
-      playSqueak() {
+      noiseBurst(dur, filterFreq = 900, vol = 0.14, delay = 0) {
         if (!state.soundEnabled) return;
         this.init();
-        const osc = this.ctx.createOscillator();
+        const bufferSize = Math.floor(this.ctx.sampleRate * dur);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = filterFreq;
         const gain = this.ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(900, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1400, this.ctx.currentTime + 0.08);
-        osc.frequency.exponentialRampToValueAtTime(800, this.ctx.currentTime + 0.2);
-        gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.25);
-        osc.connect(gain);
+        const t = this.ctx.currentTime + delay;
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        src.connect(filter);
+        filter.connect(gain);
         gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.25);
+        src.start(t);
       },
-      playFanfare() {
-        if (!state.soundEnabled) return;
-        this.init();
-        const notes = [440, 554.37, 659.25, 880];
-        notes.forEach((freq, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          const start = this.ctx.currentTime + idx * 0.09;
-          gain.gain.setValueAtTime(0.25, start);
-          gain.gain.exponentialRampToValueAtTime(0.01, start + 0.3);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(start);
-          osc.stop(start + 0.32);
+      playFootstep() {
+        const pitch = 110 + Math.random() * 45;
+        this.tone(pitch, 60, 0.07, 'triangle', 0.14);
+      },
+      playRadarPing() {
+        this.tone(980, 1480, 0.14, 'sine', 0.16, 0);
+        this.tone(1480, 1960, 0.18, 'sine', 0.1, 0.1);
+      },
+      playRatAppear(rarity) {
+        // Distinct alert sound per rarity — completely different from Catch Success!
+        const jitter = (Math.random() - 0.5) * 80;
+        if (rarity === 'Legendary' || rarity === 'Epic') {
+          this.tone(130, 95, 0.25, 'sawtooth', 0.18, 0);
+          this.tone(620 + jitter, 980, 0.12, 'square', 0.12, 0.08);
+          this.tone(980, 1320, 0.18, 'sawtooth', 0.14, 0.18);
+        } else if (rarity === 'Rare') {
+          this.tone(240, 160, 0.14, 'triangle', 0.2, 0);
+          this.tone(760 + jitter, 1180, 0.14, 'sawtooth', 0.12, 0.1);
+        } else {
+          this.tone(680 + jitter, 1050 + jitter, 0.08, 'triangle', 0.16, 0);
+          this.tone(820 + jitter, 1240 + jitter, 0.09, 'sine', 0.15, 0.09);
+        }
+      },
+      playRatSqueak() {
+        const base = 850 + Math.random() * 350;
+        this.tone(base, base * 1.45, 0.07, 'sawtooth', 0.12, 0);
+        this.tone(base * 1.15, base * 0.8, 0.1, 'sawtooth', 0.1, 0.08);
+      },
+      playThrow() {
+        this.noiseBurst(0.16, 1400, 0.14, 0);
+        this.tone(420, 180, 0.18, 'sine', 0.16, 0);
+      },
+      playMiniGameStart() {
+        this.tone(523.25, 523.25, 0.08, 'triangle', 0.18, 0);
+        this.tone(659.25, 659.25, 0.08, 'triangle', 0.18, 0.09);
+        this.tone(783.99, 1046.5, 0.16, 'triangle', 0.22, 0.18);
+      },
+      playMiniGameHit(combo = 0) {
+        const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+        const freq = scale[combo % scale.length] * (1 + Math.floor(combo / 6) * 0.25);
+        this.tone(freq, freq * 1.12, 0.09, 'sine', 0.2, 0);
+      },
+      playCatchSuccess(rarity) {
+        const notes = (rarity === 'Legendary' || rarity === 'Epic')
+          ? [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98]
+          : [440, 554.37, 659.25, 880];
+        notes.forEach((f, idx) => {
+          this.tone(f, f, 0.26, 'triangle', 0.22, idx * 0.075);
+          this.tone(f * 1.5, f * 1.5, 0.18, 'sine', 0.08, idx * 0.075 + 0.03);
         });
+      },
+      playRobberyFail() {
+        // Descending wah-wah + metallic coin drop
+        this.tone(360, 290, 0.18, 'sawtooth', 0.16, 0);
+        this.tone(290, 220, 0.2, 'sawtooth', 0.16, 0.18);
+        this.tone(210, 120, 0.35, 'sawtooth', 0.18, 0.38);
+        this.tone(1800, 1400, 0.06, 'sine', 0.12, 0.45);
+      },
+      playPurchase() {
+        this.tone(987.77, 987.77, 0.08, 'sine', 0.2, 0);
+        this.tone(1318.51, 1318.51, 0.25, 'sine', 0.24, 0.08);
+      },
+      playTrashRummage() {
+        this.noiseBurst(0.22, 650, 0.18, 0);
+        this.noiseBurst(0.18, 1100, 0.14, 0.15);
+        this.tone(520, 780, 0.14, 'triangle', 0.18, 0.26);
+      },
+      playLevelUp() {
+        const chord = [392.0, 493.88, 587.33, 783.99, 987.77];
+        chord.forEach((f, i) => this.tone(f, f * 1.02, 0.35, 'triangle', 0.22, i * 0.08));
+      },
+      playLockedZone() {
+        this.tone(155, 135, 0.12, 'sawtooth', 0.16, 0);
+        this.tone(135, 110, 0.16, 'sawtooth', 0.16, 0.14);
       }
     };
 
     /* ==========================================================
-       MAP & LEAFLET ENGINE
+       MAP & LEAFLET ENGINE + ZONE LOCKING
        ========================================================== */
     let map;
     let encounterMap = null;
 
+    function getZoneForCoords(lat, lng) {
+      return NYC_ZONES.find(z => z.match(lat, lng)) || NYC_ZONES[NYC_ZONES.length - 1];
+    }
+
+    function isZoneUnlocked(zone) {
+      return state.trainerLvl >= zone.reqLvl;
+    }
+
+    function getUnlockedAndAdjacentBounds() {
+      const unlocked = NYC_ZONES.filter(z => isZoneUnlocked(z));
+      const activeZones = unlocked.length ? unlocked : [NYC_ZONES[0]];
+
+      let south = 90, west = 180, north = -90, east = -180;
+      activeZones.forEach(z => {
+        south = Math.min(south, z.bounds[0][0]);
+        west = Math.min(west, z.bounds[0][1]);
+        north = Math.max(north, z.bounds[1][0]);
+        east = Math.max(east, z.bounds[1][1]);
+      });
+
+      // Include a clean border around unlocked zones so nearby locked parts remain visible
+      const padLat = 0.022;
+      const padLng = 0.028;
+      return [
+        [Math.max(NYC_MAX_GRID.south, south - padLat), Math.max(NYC_MAX_GRID.west, west - padLng)],
+        [Math.min(NYC_MAX_GRID.north, north + padLat), Math.min(NYC_MAX_GRID.east, east + padLng)]
+      ];
+    }
+
+    function updateMapBounds() {
+      if (!map) return;
+      const viewBounds = getUnlockedAndAdjacentBounds();
+      const unlockedCount = NYC_ZONES.filter(z => isZoneUnlocked(z)).length;
+      const minZ = unlockedCount <= 1 ? 14 : (unlockedCount <= 3 ? 13 : 12);
+
+      map.setMinZoom(minZ);
+      map.setMaxBounds(viewBounds);
+
+      if (map.getZoom() < minZ) {
+        map.setZoom(minZ);
+      }
+      if (!L.latLngBounds(viewBounds).contains(map.getCenter())) {
+        map.panTo([state.playerPos.lat, state.playerPos.lng]);
+      }
+    }
+
+    function renderZoneOverlays() {
+      if (!map) return;
+      state.mapMarkers.zoneLayers.forEach(layer => map.removeLayer(layer));
+      state.mapMarkers.zoneLayers = [];
+
+      // Dark mask outside the current playable/adjacent NYC view so only unlocked + locked zones show cleanly
+      const viewBounds = getUnlockedAndAdjacentBounds();
+      const outerWorld = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+      const viewHole = [
+        [viewBounds[0][0], viewBounds[0][1]],
+        [viewBounds[0][0], viewBounds[1][1]],
+        [viewBounds[1][0], viewBounds[1][1]],
+        [viewBounds[1][0], viewBounds[0][1]]
+      ];
+      const maskPoly = L.polygon([outerWorld, viewHole], {
+        color: '#0d0f14',
+        weight: 2,
+        fillColor: '#0d0f14',
+        fillOpacity: 0.94,
+        interactive: false
+      }).addTo(map);
+      state.mapMarkers.zoneLayers.push(maskPoly);
+
+      NYC_ZONES.forEach(zone => {
+        const unlocked = isZoneUnlocked(zone);
+        if (!unlocked) {
+          const rect = L.rectangle(zone.bounds, {
+            color: '#ee352e',
+            weight: 2,
+            dashArray: '6, 6',
+            fillColor: '#121316',
+            fillOpacity: 0.58,
+            interactive: false
+          }).addTo(map);
+          state.mapMarkers.zoneLayers.push(rect);
+
+          const lockIcon = L.divIcon({
+            className: 'custom-zone-lock',
+            html: `<div class="zone-lock-marker">🔒 ${zone.name.split('&')[0].trim()} (LVL ${zone.reqLvl})</div>`,
+            iconSize: [180, 28],
+            iconAnchor: [90, 14]
+          });
+          const lockMarker = L.marker(zone.center, { icon: lockIcon }).addTo(map);
+          lockMarker.on('click', () => {
+            AudioEngine.playLockedZone();
+            showToast(`🔒 ${zone.name} requires LVL ${zone.reqLvl} (${zone.rank})!`);
+          });
+          state.mapMarkers.zoneLayers.push(lockMarker);
+        }
+      });
+
+      updateMapBounds();
+    }
+
     function initMap() {
-      // Free public OpenStreetMap tile layer (No API key needed!)
+      const initialBounds = getUnlockedAndAdjacentBounds();
+      const unlockedCount = NYC_ZONES.filter(z => isZoneUnlocked(z)).length;
+      const startMinZoom = unlockedCount <= 1 ? 14 : (unlockedCount <= 3 ? 13 : 12);
+
       map = L.map('map', {
         zoomControl: false,
-        attributionControl: false
+        attributionControl: false,
+        minZoom: startMinZoom,
+        maxZoom: 18,
+        maxBounds: initialBounds,
+        maxBoundsViscosity: 1.0,
+        bounceAtZoomLimits: true
       }).setView([state.playerPos.lat, state.playerPos.lng], 16);
 
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19
+        minZoom: 12,
+        maxZoom: 18,
+        noWrap: true
       }).addTo(map);
 
-      // Add player pin
       const playerIcon = L.divIcon({
         className: 'custom-player-pin',
-        html: `<div class="player-marker-wrap">🧢</div>`,
+        html: `<div class="player-marker-wrap" id="player-pin-el">🧢</div>`,
         iconSize: [44, 44],
         iconAnchor: [22, 22]
       });
       state.mapMarkers.player = L.marker([state.playerPos.lat, state.playerPos.lng], { icon: playerIcon }).addTo(map);
 
-      // Spawn initial surrounding rats and trash stops
+      renderZoneOverlays();
       spawnInitialWorld();
 
-      // Click on map to walk player to that spot (GPS Simulation)
       map.on('click', (e) => {
         walkTo(e.latlng.lat, e.latlng.lng);
       });
+    }
+
+    function refocusPlayer() {
+      if (!map) return;
+      AudioEngine.playRadarPing();
+      map.flyTo([state.playerPos.lat, state.playerPos.lng], 16, { duration: 0.65 });
+      showToast("🎯 Refocused on your Exterminator!");
     }
 
     function initEncounterMap(lat, lng) {
@@ -1642,18 +2541,27 @@
         }).addTo(encounterMap);
       } else {
         encounterMap.setView([lat, lng], 18);
-        setTimeout(() => {
-          encounterMap.invalidateSize();
-        }, 150);
+        setTimeout(() => encounterMap.invalidateSize(), 150);
       }
     }
 
     function walkTo(lat, lng) {
+      if (lat < NYC_MAX_GRID.south || lat > NYC_MAX_GRID.north || lng < NYC_MAX_GRID.west || lng > NYC_MAX_GRID.east) {
+        AudioEngine.playLockedZone();
+        showToast("🚧 Stay within the NYC Subway Patrol grid!");
+        return;
+      }
+      const targetZone = getZoneForCoords(lat, lng);
+      if (!isZoneUnlocked(targetZone)) {
+        AudioEngine.playLockedZone();
+        showToast(`🔒 ${targetZone.name} is locked! Reach LVL ${targetZone.reqLvl} (${targetZone.rank}) to enter.`);
+        return;
+      }
+
       state.playerPos = { lat, lng };
       state.mapMarkers.player.setLatLng([lat, lng]);
-      AudioEngine.playPop();
+      AudioEngine.playFootstep();
 
-      // Check proximity to closest neighborhood
       let closest = NYC_HOTSPOTS[0];
       let minDis = 999999;
       NYC_HOTSPOTS.forEach(spot => {
@@ -1663,40 +2571,38 @@
           closest = spot;
         }
       });
-      document.getElementById('cur-neighborhood').innerText = closest.name;
+      document.getElementById('cur-neighborhood').innerText = `${closest.name} (${targetZone.name.split('&')[0].trim()})`;
 
-      // Occasional natural rat ambush on movement
-      if (Math.random() < 0.28) {
+      if (Math.random() < 0.30) {
         spawnSingleRatNear(lat, lng);
       }
     }
 
     function spawnInitialWorld() {
-      // Clear old
       state.mapMarkers.rats.forEach(m => map.removeLayer(m));
       state.mapMarkers.trashStops.forEach(m => map.removeLayer(m));
       state.mapMarkers.rats = [];
       state.mapMarkers.trashStops = [];
 
-      // Spawn 8-12 wild rats around player
       for (let i = 0; i < 9; i++) {
         spawnSingleRatNear(state.playerPos.lat, state.playerPos.lng);
       }
-
-      // Spawn 4 Subway Garbage Stops
       for (let i = 0; i < 4; i++) {
         spawnTrashStopNear(state.playerPos.lat, state.playerPos.lng, i);
       }
     }
 
     function spawnSingleRatNear(centerLat, centerLng) {
-      const offsetLat = (Math.random() - 0.5) * 0.007;
-      const offsetLng = (Math.random() - 0.5) * 0.008;
-      const ratLat = centerLat + offsetLat;
-      const ratLng = centerLng + offsetLng;
+      let ratLat = centerLat + (Math.random() - 0.5) * 0.007;
+      let ratLng = centerLng + (Math.random() - 0.5) * 0.008;
 
-      // Pick species based on weight
-      const isLegendary = Math.random() < 0.08;
+      // Ensure spawned rats land inside an unlocked zone
+      if (!isZoneUnlocked(getZoneForCoords(ratLat, ratLng))) {
+        ratLat = state.playerPos.lat + (Math.random() - 0.5) * 0.003;
+        ratLng = state.playerPos.lng + (Math.random() - 0.5) * 0.003;
+      }
+
+      const isLegendary = Math.random() < (state.trainerLvl >= 2 ? 0.09 : 0.03);
       let species;
       if (isLegendary) {
         species = RAT_SPECIES.find(s => s.rarity === 'Legendary') || RAT_SPECIES[RAT_SPECIES.length - 1];
@@ -1707,7 +2613,7 @@
 
       const cpVariance = Math.floor((Math.random() - 0.5) * 80);
       const ratInstance = {
-        instanceId: 'rat_' + Date.now() + '_' + Math.floor(Math.random()*1000),
+        instanceId: 'rat_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
         species: species,
         cp: Math.max(50, species.baseCp + cpVariance + (state.trainerLvl * 25)),
         lat: ratLat,
@@ -1724,6 +2630,12 @@
 
       const marker = L.marker([ratLat, ratLng], { icon: ratIcon }).addTo(map);
       marker.on('click', () => {
+        const zone = getZoneForCoords(ratInstance.lat, ratInstance.lng);
+        if (!isZoneUnlocked(zone)) {
+          AudioEngine.playLockedZone();
+          showToast(`🔒 Reach LVL ${zone.reqLvl} to catch rats in ${zone.name}!`);
+          return;
+        }
         startEncounter(ratInstance, marker);
       });
 
@@ -1752,7 +2664,7 @@
     }
 
     function triggerRadarScan() {
-      AudioEngine.playPop();
+      AudioEngine.playRadarPing();
       showToast("📡 Scanned the subway grid! 3 new rats surfaced!");
       for (let i = 0; i < 3; i++) {
         spawnSingleRatNear(state.playerPos.lat, state.playerPos.lng);
@@ -1760,130 +2672,494 @@
     }
 
     /* ==========================================================
-       ENCOUNTER & THROW ENGINE
+       ENCOUNTER, BAIT SELECTION & POPUP MINI-GAMES
        ========================================================== */
+    let activeMgCleanup = null;
+
     function startEncounter(ratInstance, markerRef) {
       state.activeEncounter = {
         rat: ratInstance,
         marker: markerRef
       };
 
-      AudioEngine.playSqueak();
+      AudioEngine.playRatAppear(ratInstance.species.rarity);
 
       document.getElementById('encounter-avatar').innerText = ratInstance.species.avatar;
       document.getElementById('encounter-name').innerText = ratInstance.species.name.toUpperCase();
       document.getElementById('encounter-stats').innerText = `CP ${ratInstance.cp} • Borough: ${ratInstance.species.borough} (${ratInstance.species.rarity})`;
-      document.getElementById('encounter-pizza-left').innerText = state.pizzaCount;
 
+      // Auto-select an available bait if current is 0
+      if (getBaitCount(state.selectedBait) <= 0) {
+        const avail = BAITS.find(b => getBaitCount(b.id) > 0);
+        state.selectedBait = avail ? avail.id : 'pizza';
+      }
+
+      renderEncounterBaits();
       document.getElementById('catch-screen').style.display = 'flex';
-
-      // Update interactive encounter background to match the exact rat coordinates
       initEncounterMap(ratInstance.lat, ratInstance.lng);
     }
 
-    function escapeEncounter() {
-      document.getElementById('catch-screen').style.display = 'none';
-      state.activeEncounter = null;
+    function renderEncounterBaits() {
+      const wrap = document.getElementById('ammo-select-list');
+      wrap.innerHTML = '';
+      BAITS.forEach(b => {
+        const count = getBaitCount(b.id);
+        const pill = document.createElement('div');
+        pill.className = `ammo-pill ${state.selectedBait === b.id ? 'active' : ''} ${count <= 0 ? 'empty' : ''}`;
+        pill.innerHTML = `<span>${b.icon} ${b.name.split(' ')[0]} (${count})</span>`;
+        pill.title = b.desc;
+        pill.onclick = () => selectBait(b.id);
+        wrap.appendChild(pill);
+      });
+
+      const cur = getBaitObj(state.selectedBait);
+      document.getElementById('projectile-icon').innerText = cur.icon;
+      document.getElementById('encounter-bait-badge-icon').innerText = cur.icon;
+      document.getElementById('encounter-bait-left').innerText = getBaitCount(cur.id);
+      document.getElementById('encounter-money-left').innerText = state.money;
     }
 
     function selectBait(type) {
       state.selectedBait = type;
-      document.getElementById('ammo-pizza').classList.toggle('active', type === 'pizza');
-      document.getElementById('ammo-bec').classList.toggle('active', type === 'bec');
-      document.getElementById('projectile-icon').innerText = type === 'pizza' ? '🍕' : '🥪';
+      renderEncounterBaits();
+    }
+
+    function escapeEncounter() {
+      cleanupMiniGame();
+      document.getElementById('catch-screen').style.display = 'none';
+      state.activeEncounter = null;
     }
 
     function throwBait() {
       if (!state.activeEncounter) return;
-
-      const isBec = state.selectedBait === 'bec';
-      if (isBec && state.becCount <= 0) {
-        showToast("Out of Bacon Egg & Cheeses! Using plain pizza instead.");
-        selectBait('pizza');
-        return;
-      }
-      if (!isBec && state.pizzaCount <= 0) {
-        showToast("Out of Pizza slices! Visit a Metro Trash Stop to restock!");
+      const baitObj = getBaitObj(state.selectedBait);
+      if (getBaitCount(baitObj.id) <= 0) {
+        showToast(`Out of ${baitObj.name}! Rummage a Trash Can or visit the 🛒 Store!`);
+        AudioEngine.playLockedZone();
         return;
       }
 
-      // Decrement ammo
-      if (isBec) {
-        state.becCount--;
-      } else {
-        state.pizzaCount--;
-      }
+      changeBaitCount(baitObj.id, -1);
       state.stats.pizzaThrown++;
+      saveState();
       updateHud();
-      document.getElementById('encounter-pizza-left').innerText = state.pizzaCount;
+      renderEncounterBaits();
 
-      // Animate throw projectile
       const projectile = document.getElementById('projectile-icon');
-      const wildBox = document.getElementById('wild-rat-box');
-      AudioEngine.playPop();
+      AudioEngine.playThrow();
 
-      projectile.style.transform = "translateY(-280px) scale(0.65) rotate(360deg)";
-      projectile.style.transition = "transform 0.4s ease-out";
+      projectile.style.transform = "translateY(-260px) scale(0.65) rotate(360deg)";
+      projectile.style.transition = "transform 0.36s ease-out";
 
       setTimeout(() => {
-        // Reset projectile position
         projectile.style.transform = "translateY(0) scale(1) rotate(0deg)";
         projectile.style.transition = "none";
-
-        // Catch calculation
-        processCatchAttempt(isBec);
-      }, 420);
+        if (state.activeEncounter) {
+          launchMiniGame(state.activeEncounter.rat, baitObj);
+        }
+      }, 380);
     }
 
-    function processCatchAttempt(isBec) {
-      const rat = state.activeEncounter.rat;
-      
-      // Calculate catch chance
-      let catchRate = 0.65;
-      if (rat.species.rarity === 'Uncommon') catchRate = 0.55;
-      if (rat.species.rarity === 'Rare') catchRate = 0.42;
-      if (rat.species.rarity === 'Epic') catchRate = 0.30;
-      if (rat.species.rarity === 'Legendary') catchRate = 0.18;
+    function cleanupMiniGame() {
+      if (activeMgCleanup) {
+        activeMgCleanup();
+        activeMgCleanup = null;
+      }
+      document.getElementById('minigame-overlay').style.display = 'none';
+      document.getElementById('mg-body').innerHTML = '';
+    }
 
-      if (isBec) catchRate += 0.35; // BEC dramatically buffs catch chance
+    const TRIVIA_BANK = [
+      { q: "Which NYC subway line is famous for the viral 2015 'Pizza Rat' video?", opts: ["1st Ave / L Train", "7 Express", "G Train", "Staten Island Ferry"], ans: 0 },
+      { q: "How many boroughs make up New York City?", opts: ["3", "4", "5", "6"], ans: 2 },
+      { q: "What classic NYC bodega breakfast is abbreviated as 'B.E.C.'?", opts: ["Bagel Extra Cream", "Bacon, Egg & Cheese", "Beef & Cheddar", "Brie on Ciabatta"], ans: 1 },
+      { q: "How much electricity runs through the NYC subway's third rail?", opts: ["120 Volts", "600 Volts", "50 Volts", "10,000 Volts"], ans: 1 },
+      { q: "Which Manhattan neighborhood is home to Canal St & Sensei Rat?", opts: ["Harlem", "Chinatown", "Astoria", "Midwood"], ans: 1 },
+      { q: "Which NYC park sits right in the middle of Manhattan?", opts: ["Prospect Park", "Flushing Meadows", "Central Park", "Battery Park"], ans: 2 },
+      { q: "What makes NYC bagels famously chewy?", opts: ["Boiled before baking", "Deep fried", "Steamed in subway vents", "Frozen overnight"], ans: 0 },
+      { q: "Which borough connects to Manhattan via the Brooklyn Bridge?", opts: ["Queens", "Bronx", "Staten Island", "Brooklyn"], ans: 3 },
+      { q: "What color are NYC taxi cabs traditionally?", opts: ["Blue", "Yellow", "Green", "Silver"], ans: 1 },
+      { q: "Which NYC landmark has '42nd St' & bright neon billboards?", opts: ["Times Square", "Wall Street", "Coney Island", "Arthur Ave"], ans: 0 }
+    ];
 
-      const roll = Math.random();
+    const WORD_HUNTS = [
+      ["RAT", "PIZZA"],
+      ["NYC", "METRO"],
+      ["SEWER", "SLICE"],
+      ["BAGEL", "TRAIN"],
+      ["TRAP", "CHEW"],
+      ["BITE", "SCRAP"]
+    ];
 
-      if (roll <= catchRate) {
-        // SUCCESSFUL CATCH!
-        handleCatchSuccess(rat);
+    function launchMiniGame(rat, baitObj) {
+      cleanupMiniGame();
+      AudioEngine.playMiniGameStart();
+
+      const overlay = document.getElementById('minigame-overlay');
+      const titleEl = document.getElementById('mg-title');
+      const descEl = document.getElementById('mg-desc');
+      const timerEl = document.getElementById('mg-timer');
+      const assistEl = document.getElementById('mg-assist-badge');
+      const bodyEl = document.getElementById('mg-body');
+
+      if (baitObj.assistLevel > 0) {
+        assistEl.style.display = 'block';
+        assistEl.innerText = `${baitObj.icon} ${baitObj.name} Boost: +${baitObj.timeBonus}s & Assist Lv.${baitObj.assistLevel}`;
       } else {
-        // ESCAPED THROW
-        AudioEngine.playSqueak();
-        const ratAvatar = document.getElementById('encounter-avatar');
-        ratAvatar.style.transform = "translateX(25px)";
-        setTimeout(() => ratAvatar.style.transform = "translateX(-25px)", 100);
-        setTimeout(() => ratAvatar.style.transform = "translateX(0)", 200);
+        assistEl.style.display = 'none';
+      }
 
-        // Does the rat flee the subway?
-        if (Math.random() < 0.22) {
-          showToast(`💨 The ${rat.species.name} scurried into the subway tunnel and escaped!`);
-          map.removeLayer(state.activeEncounter.marker);
-          escapeEncounter();
+      const games = ['chase', 'wordhunt', 'trivia', 'battle', 'cleanup'];
+      const chosen = games[Math.floor(Math.random() * games.length)];
+
+      let finished = false;
+      let timerInterval = null;
+      let gameExtraInterval = null;
+
+      function finish(won, reason) {
+        if (finished) return;
+        finished = true;
+        clearInterval(timerInterval);
+        clearInterval(gameExtraInterval);
+        cleanupMiniGame();
+        if (won) {
+          handleCatchSuccess(rat, baitObj);
         } else {
-          showToast(`The ${rat.species.name} nibbled the food and wants more!`);
+          handleCatchFailure(rat, baitObj, reason);
+        }
+      }
+
+      activeMgCleanup = () => {
+        finished = true;
+        clearInterval(timerInterval);
+        clearInterval(gameExtraInterval);
+      };
+
+      function startCountdown(seconds) {
+        let timeLeft = seconds + baitObj.timeBonus;
+        timerEl.innerText = `${timeLeft.toFixed(1)}s`;
+        timerInterval = setInterval(() => {
+          timeLeft -= 0.1;
+          if (timeLeft <= 0) {
+            timerEl.innerText = "0.0s";
+            finish(false, "Time ran out!");
+          } else {
+            timerEl.innerText = `${timeLeft.toFixed(1)}s`;
+          }
+        }, 100);
+      }
+
+      overlay.style.display = 'flex';
+
+      if (chosen === 'chase') {
+        // MINI-GAME 1: CATCH THE RAT
+        const goal = baitObj.assistLevel >= 3 ? 2 : 3;
+        let hits = 0;
+        titleEl.innerText = "🎯 CATCH THE RAT";
+        descEl.innerText = `Tap the darting rat ${goal} times before it escapes! (0/${goal})`;
+
+        const arena = document.createElement('div');
+        arena.className = 'mg-chase-arena';
+        const ratBtn = document.createElement('div');
+        ratBtn.className = 'mg-chase-rat';
+        ratBtn.innerText = rat.species.avatar;
+        arena.appendChild(ratBtn);
+        bodyEl.appendChild(arena);
+
+        function moveRat() {
+          const maxX = Math.max(180, arena.clientWidth - 65);
+          const maxY = Math.max(130, arena.clientHeight - 65);
+          ratBtn.style.left = `${10 + Math.random() * maxX}px`;
+          ratBtn.style.top = `${10 + Math.random() * maxY}px`;
+        }
+        setTimeout(moveRat, 20);
+        const speedMs = Math.max(480, 900 - (rat.species.rarity === 'Legendary' ? 220 : 0) + baitObj.assistLevel * 140);
+        gameExtraInterval = setInterval(moveRat, speedMs);
+
+        ratBtn.onclick = (e) => {
+          e.stopPropagation();
+          hits++;
+          AudioEngine.playMiniGameHit(hits - 1);
+          descEl.innerText = `Tap the darting rat ${goal} times before it escapes! (${hits}/${goal})`;
+          if (hits >= goal) {
+            finish(true);
+          } else {
+            moveRat();
+          }
+        };
+        startCountdown(8.5);
+      }
+
+      else if (chosen === 'wordhunt') {
+        // MINI-GAME 2: WORD HUNT
+        const pair = WORD_HUNTS[Math.floor(Math.random() * WORD_HUNTS.length)];
+        titleEl.innerText = "🔤 SUBWAY WORD HUNT";
+        descEl.innerText = "Tap the letters in the grid to spell both target words!";
+
+        const size = 6;
+        const grid = Array.from({ length: size * size }, () => '');
+        const placements = [];
+
+        // Place Word 1 horizontally on row 0..2, Word 2 horizontally or vertically on another row
+        const r1 = Math.floor(Math.random() * 3);
+        const c1 = Math.floor(Math.random() * (size - pair[0].length + 1));
+        const idxs1 = [];
+        for (let i = 0; i < pair[0].length; i++) {
+          const idx = r1 * size + (c1 + i);
+          grid[idx] = pair[0][i];
+          idxs1.push(idx);
+        }
+        placements.push({ word: pair[0], indices: idxs1, found: false });
+
+        const r2 = 3 + Math.floor(Math.random() * 3);
+        const c2 = Math.floor(Math.random() * (size - pair[1].length + 1));
+        const idxs2 = [];
+        for (let i = 0; i < pair[1].length; i++) {
+          const idx = r2 * size + (c2 + i);
+          grid[idx] = pair[1][i];
+          idxs2.push(idx);
+        }
+        placements.push({ word: pair[1], indices: idxs2, found: false });
+
+        const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (let i = 0; i < grid.length; i++) {
+          if (!grid[i]) grid[i] = alpha[Math.floor(Math.random() * alpha.length)];
+        }
+
+        const targetsWrap = document.createElement('div');
+        targetsWrap.className = 'mg-word-targets';
+        placements.forEach((p, idx) => {
+          const chip = document.createElement('span');
+          chip.className = 'mg-word-chip';
+          chip.id = `mg-chip-${idx}`;
+          chip.innerText = p.word;
+          targetsWrap.appendChild(chip);
+        });
+
+        const gridEl = document.createElement('div');
+        gridEl.className = 'mg-word-grid';
+        let selected = [];
+        const hintStarts = baitObj.assistLevel >= 2 ? placements.map(p => p.indices[0]) : [];
+
+        function renderGridSelection() {
+          gridEl.querySelectorAll('.mg-letter-cell').forEach((cell, idx) => {
+            const isFound = placements.some(p => p.found && p.indices.includes(idx));
+            cell.classList.toggle('found', isFound);
+            cell.classList.toggle('selected', !isFound && selected.includes(idx));
+            cell.classList.toggle('hint', !isFound && hintStarts.includes(idx));
+          });
+        }
+
+        grid.forEach((ch, idx) => {
+          const cell = document.createElement('div');
+          cell.className = 'mg-letter-cell';
+          cell.innerText = ch;
+          cell.onclick = () => {
+            if (placements.some(p => p.found && p.indices.includes(idx))) return;
+            if (selected.includes(idx)) {
+              selected = selected.filter(x => x !== idx);
+            } else {
+              selected.push(idx);
+            }
+            renderGridSelection();
+
+            // Check if selected matches any unfound word's index set
+            const matched = placements.find(p =>
+              !p.found &&
+              selected.length === p.indices.length &&
+              p.indices.every(pi => selected.includes(pi))
+            );
+            if (matched) {
+              matched.found = true;
+              selected = [];
+              AudioEngine.playMiniGameHit(placements.filter(p => p.found).length);
+              document.getElementById(`mg-chip-${placements.indexOf(matched)}`).classList.add('found');
+              renderGridSelection();
+              if (placements.every(p => p.found)) {
+                finish(true);
+              }
+            } else if (selected.length >= 6) {
+              selected = [];
+              renderGridSelection();
+            }
+          };
+          gridEl.appendChild(cell);
+        });
+
+        const clearSelBtn = document.createElement('button');
+        clearSelBtn.className = 'tut-skip-btn';
+        clearSelBtn.style.marginTop = '8px';
+        clearSelBtn.innerText = 'Clear Selection';
+        clearSelBtn.onclick = () => { selected = []; renderGridSelection(); };
+
+        bodyEl.appendChild(targetsWrap);
+        bodyEl.appendChild(gridEl);
+        bodyEl.appendChild(clearSelBtn);
+        renderGridSelection();
+        startCountdown(18.0);
+      }
+
+      else if (chosen === 'trivia') {
+        // MINI-GAME 3: NYC TRIVIA
+        const item = TRIVIA_BANK[Math.floor(Math.random() * TRIVIA_BANK.length)];
+        titleEl.innerText = "🧠 NYC TRIVIA CHALLENGE";
+        descEl.innerText = "Answer correctly to earn your catch!";
+
+        const qBox = document.createElement('div');
+        qBox.className = 'mg-trivia-q';
+        qBox.innerText = item.q;
+        bodyEl.appendChild(qBox);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'mg-trivia-opts';
+
+        // Rare bait eliminates 1-2 wrong answers
+        const wrongIndices = item.opts.map((_, i) => i).filter(i => i !== item.ans);
+        const disableCount = baitObj.assistLevel >= 3 ? 2 : (baitObj.assistLevel >= 1 ? 1 : 0);
+        const disabledWrong = wrongIndices.sort(() => Math.random() - 0.5).slice(0, disableCount);
+
+        item.opts.forEach((optText, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'mg-trivia-btn';
+          btn.innerText = optText;
+          if (disabledWrong.includes(i)) btn.disabled = true;
+          btn.onclick = () => {
+            if (i === item.ans) {
+              AudioEngine.playMiniGameHit(3);
+              finish(true);
+            } else {
+              finish(false, "Wrong answer!");
+            }
+          };
+          optsWrap.appendChild(btn);
+        });
+        bodyEl.appendChild(optsWrap);
+        startCountdown(12.0);
+      }
+
+      else if (chosen === 'battle') {
+        // MINI-GAME 4: QUICK-CLICK BATTLE
+        titleEl.innerText = "⚡ QUICK-CLICK BATTLE";
+        descEl.innerText = `Rapidly tap to overpower ${rat.species.name}!`;
+
+        let power = baitObj.assistLevel * 10;
+        const clickGain = 7 + baitObj.assistLevel * 2;
+        let taps = 0;
+
+        const ratHero = document.createElement('div');
+        ratHero.style.fontSize = '3.6rem';
+        ratHero.style.margin = '4px 0';
+        ratHero.style.transition = 'transform 0.06s';
+        ratHero.innerText = rat.species.avatar;
+
+        const barWrap = document.createElement('div');
+        barWrap.className = 'mg-battle-bar-wrap';
+        const barFill = document.createElement('div');
+        barFill.className = 'mg-battle-bar-fill';
+        barFill.style.width = `${power}%`;
+        barWrap.appendChild(barFill);
+
+        const tapBtn = document.createElement('button');
+        tapBtn.className = 'mg-battle-tap-btn';
+        tapBtn.innerText = `⚡ TAP TO BATTLE! (${Math.round(power)}%)`;
+
+        // Rat pushes back slightly over time
+        gameExtraInterval = setInterval(() => {
+          power = Math.max(0, power - 1.2);
+          barFill.style.width = `${power}%`;
+          tapBtn.innerText = `⚡ TAP TO BATTLE! (${Math.round(power)}%)`;
+        }, 180);
+
+        tapBtn.onclick = () => {
+          taps++;
+          power = Math.min(100, power + clickGain);
+          AudioEngine.playMiniGameHit(taps);
+          ratHero.style.transform = `translateX(${taps % 2 === 0 ? 10 : -10}px) scale(0.92)`;
+          setTimeout(() => ratHero.style.transform = 'none', 70);
+          barFill.style.width = `${power}%`;
+          tapBtn.innerText = `⚡ TAP TO BATTLE! (${Math.round(power)}%)`;
+          if (power >= 100) {
+            finish(true);
+          }
+        };
+
+        bodyEl.appendChild(ratHero);
+        bodyEl.appendChild(barWrap);
+        bodyEl.appendChild(tapBtn);
+        startCountdown(7.0);
+      }
+
+      else {
+        // MINI-GAME 5: CLEAN THE STREETS
+        const totalTrash = Math.max(4, 7 - (baitObj.assistLevel >= 2 ? 2 : 0));
+        let cleaned = 0;
+        titleEl.innerText = "🧹 CLEAN THE STREETS";
+        descEl.innerText = `Sweep up all ${totalTrash} pieces of litter to lure & catch the rat! (0/${totalTrash})`;
+
+        const arena = document.createElement('div');
+        arena.className = 'mg-clean-arena';
+        const trashIcons = ['🥤', '📰', '🥫', '🍌', '📦', '🧻', '🥡'];
+
+        for (let i = 0; i < totalTrash; i++) {
+          const item = document.createElement('div');
+          item.className = 'mg-trash-item';
+          item.innerText = trashIcons[i % trashIcons.length];
+          item.style.left = `${12 + (i % 4) * 22 + Math.random() * 8}%`;
+          item.style.top = `${15 + Math.floor(i / 4) * 42 + Math.random() * 14}%`;
+          item.onclick = () => {
+            if (item.dataset.swept) return;
+            item.dataset.swept = "1";
+            item.innerText = "✨";
+            item.style.transform = "scale(1.3)";
+            item.style.opacity = "0";
+            cleaned++;
+            AudioEngine.playMiniGameHit(cleaned);
+            descEl.innerText = `Sweep up all ${totalTrash} pieces of litter to lure & catch the rat! (${cleaned}/${totalTrash})`;
+            setTimeout(() => item.remove(), 160);
+            if (cleaned >= totalTrash) {
+              finish(true);
+            }
+          };
+          arena.appendChild(item);
+        }
+        bodyEl.appendChild(arena);
+        startCountdown(8.0);
+      }
+    }
+
+    function applyXpChange(delta) {
+      const oldLvl = state.trainerLvl;
+      state.trainerXp = Math.max(0, state.trainerXp + delta);
+      const newLvl = getLevelForXp(state.trainerXp);
+      state.trainerLvl = newLvl;
+
+      if (newLvl > oldLvl) {
+        AudioEngine.playLevelUp();
+        renderZoneOverlays();
+        const newlyUnlocked = NYC_ZONES.filter(z => z.reqLvl > oldLvl && z.reqLvl <= newLvl);
+        if (newlyUnlocked.length > 0) {
+          showToast(`🎉 LEVEL UP (LVL ${newLvl})! Unlocked: ${newlyUnlocked[0].name}!`);
+        } else {
+          showToast(`🎉 LEVEL UP! Rank: ${getRankTitle(newLvl)} (LVL ${newLvl})!`);
+        }
+      } else if (newLvl < oldLvl) {
+        renderZoneOverlays();
+        const curZone = getZoneForCoords(state.playerPos.lat, state.playerPos.lng);
+        if (!isZoneUnlocked(curZone)) {
+          state.playerPos = { lat: 40.7580, lng: -73.9855 };
+          state.mapMarkers.player.setLatLng([state.playerPos.lat, state.playerPos.lng]);
+          map.flyTo([state.playerPos.lat, state.playerPos.lng], 16);
         }
       }
     }
 
-    function handleCatchSuccess(rat) {
-      AudioEngine.playFanfare();
-      
-      // Confetti burst
+    function handleCatchSuccess(rat, baitObj) {
+      AudioEngine.playCatchSuccess(rat.species.rarity);
+
       if (window.confetti) {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 }
-        });
+        confetti({ particleCount: 85, spread: 72, origin: { y: 0.6 } });
       }
 
-      // Update state
       const specId = rat.species.id;
       if (!state.caughtRats[specId]) {
         state.caughtRats[specId] = { count: 0, maxCp: 0 };
@@ -1898,61 +3174,272 @@
         state.stats.highestCp = rat.cp;
       }
 
-      // XP & Level up
-      const xpGained = rat.species.rarity === 'Legendary' ? 400 : 120;
-      state.trainerXp += xpGained;
-      if (state.trainerXp >= state.trainerLvl * 250) {
-        state.trainerLvl++;
-        showToast(`🎉 LEVEL UP! You are now LVL ${state.trainerLvl} Exterminator!`);
-      } else {
-        showToast(`Gotcha! ${rat.species.name} (CP ${rat.cp}) was captured! +${xpGained} XP`);
+      const cashByRarity = { Common: 12, Uncommon: 18, Rare: 28, Epic: 45, Legendary: 80 };
+      let cashEarned = cashByRarity[rat.species.rarity] || 15;
+      if (baitObj && baitObj.id === 'platter') cashEarned *= 2;
+      state.money += cashEarned;
+
+      const xpGained = rat.species.rarity === 'Legendary' ? 350 : (rat.species.rarity === 'Epic' ? 180 : 120);
+      const prevLvl = state.trainerLvl;
+      applyXpChange(xpGained);
+
+      if (state.trainerLvl === prevLvl) {
+        showToast(`Gotcha! ${rat.species.name} caught! +$${cashEarned} & +${xpGained} XP`);
       }
 
-      // Remove marker from map
-      if (state.activeEncounter.marker) {
+      if (state.activeEncounter && state.activeEncounter.marker) {
         map.removeLayer(state.activeEncounter.marker);
       }
 
       saveState();
       updateHud();
 
-      // Record catch event to Firestore
       if (window.recordCatchToFirestore) {
         window.recordCatchToFirestore(rat, state);
       }
 
-      setTimeout(() => {
-        escapeEncounter();
-      }, 900);
+      setTimeout(() => escapeEncounter(), 900);
+    }
+
+    function handleCatchFailure(rat, baitObj, reason) {
+      AudioEngine.playRobberyFail();
+      const ratAvatar = document.getElementById('encounter-avatar');
+      ratAvatar.style.transform = "translateX(28px)";
+      setTimeout(() => ratAvatar.style.transform = "translateX(-28px)", 100);
+      setTimeout(() => ratAvatar.style.transform = "translateX(0)", 200);
+
+      if (state.stealPenaltyEnabled) {
+        const stolenCash = Math.min(state.money, 10 + Math.floor(Math.random() * 16));
+        const stolenPizza = state.pizzaCount > 0 ? 1 : 0;
+        const lostXp = Math.min(state.trainerXp, 35);
+
+        state.money = Math.max(0, state.money - stolenCash);
+        if (stolenPizza) state.pizzaCount--;
+        applyXpChange(-lostXp);
+
+        saveState();
+        updateHud();
+        renderEncounterBaits();
+        if (window.syncProfileToFirestore) window.syncProfileToFirestore(state);
+
+        showToast(`🦝 ${reason} ${rat.species.name} robbed -$${stolenCash}, -${stolenPizza}🍕 & -${lostXp} XP!`);
+      } else {
+        showToast(`💨 ${reason} ${rat.species.name} escaped!`);
+      }
+
+      if (state.activeEncounter && state.activeEncounter.marker) {
+        map.removeLayer(state.activeEncounter.marker);
+      }
+      setTimeout(() => escapeEncounter(), 950);
     }
 
     /* ==========================================================
-       TRASH STOP RUMMAGING
+       BODEGA STORE & GARBAGE CAN STOP
        ========================================================== */
-    function spinTrashCan() {
-      AudioEngine.playPop();
-      const pizzaFound = Math.floor(Math.random() * 5) + 3;
-      const becFound = Math.random() < 0.35 ? 1 : 0;
+    function openStoreModal() {
+      renderStoreItems();
+      openSheet('store-sheet');
+    }
 
-      state.pizzaCount += pizzaFound;
-      state.becCount += becFound;
+    function renderStoreItems() {
+      document.getElementById('store-money-balance').innerText = state.money;
+      const list = document.getElementById('store-items-list');
+      list.innerHTML = '';
+
+      BAITS.forEach(item => {
+        const owned = getBaitCount(item.id);
+        const canAfford = state.money >= item.price;
+
+        const row = document.createElement('div');
+        row.className = 'store-item';
+        row.innerHTML = `
+          <div class="store-item-left">
+            <div class="store-icon">${item.icon}</div>
+            <div>
+              <div class="store-name">${item.name}<span class="rarity-tag rarity-${item.rarity}">${item.rarity}</span></div>
+              <div class="store-desc">${item.desc} • Owned: <strong>${owned}</strong></div>
+            </div>
+          </div>
+          <button class="buy-btn" ${canAfford ? '' : 'disabled'} onclick="buyBait('${item.id}')">
+            Buy $${item.price}
+          </button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function buyBait(id) {
+      const item = getBaitObj(id);
+      if (state.money < item.price) {
+        AudioEngine.playLockedZone();
+        showToast("Not enough Street Cash! Catch rats to earn $.");
+        return;
+      }
+      state.money -= item.price;
+      changeBaitCount(id, 1);
+      AudioEngine.playPurchase();
       saveState();
       updateHud();
+      renderStoreItems();
+      if (window.syncProfileToFirestore) window.syncProfileToFirestore(state);
+      showToast(`🛒 Bought 1x ${item.icon} ${item.name}!`);
+    }
 
-      let rewardText = `🎁 Rummaged trash: +${pizzaFound} 🍕 Slices!`;
-      if (becFound > 0) rewardText += ` & +1 🥪 Bacon Egg & Cheese!`;
+    function spinTrashCan() {
+      AudioEngine.playTrashRummage();
+      // Garbage can: mostly common pizza & small change; rare foods are much harder!
+      const pizzaFound = Math.floor(Math.random() * 3) + 2; // 2-4 common slices
+      const coinsFound = Math.floor(Math.random() * 4) + 1; // $1-$4 loose coins
+      state.pizzaCount += pizzaFound;
+      state.money += coinsFound;
 
+      const rareDrops = [];
+      if (Math.random() < 0.14) { state.bagelCount++; rareDrops.push("1x 🥯 Bagel"); }
+      if (Math.random() < 0.05) { state.becCount++; rareDrops.push("1x 🥪 BEC"); }
+      if (Math.random() < 0.01) { state.brieCount++; rareDrops.push("1x 🧀 Truffle Brie!"); }
+
+      saveState();
+      updateHud();
+      if (window.syncProfileToFirestore) window.syncProfileToFirestore(state);
+
+      let rewardText = `🗑️ Found +${pizzaFound}🍕 & +$${coinsFound}`;
+      if (rareDrops.length > 0) rewardText += ` + RARE: ${rareDrops.join(', ')}`;
       showToast(rewardText);
       closeSheet('stop-sheet');
     }
 
     /* ==========================================================
-       UI & SHEETS (RATDEX, PROFILE, HUD)
+       NYC ZONES MODAL
+       ========================================================== */
+    function openZonesModal() {
+      const list = document.getElementById('zones-list');
+      list.innerHTML = '';
+
+      NYC_ZONES.forEach(zone => {
+        const unlocked = isZoneUnlocked(zone);
+        const card = document.createElement('div');
+        card.className = 'store-item';
+        card.style.borderColor = unlocked ? 'rgba(74,222,128,0.45)' : 'rgba(238,53,46,0.4)';
+        card.innerHTML = `
+          <div class="store-item-left">
+            <div class="store-icon">${unlocked ? '🚇' : '🔒'}</div>
+            <div>
+              <div class="store-name">${zone.name} <span class="rarity-tag ${unlocked ? 'rarity-Uncommon' : 'rarity-Common'}">LVL ${zone.reqLvl} • ${zone.rank}</span></div>
+              <div class="store-desc">${zone.desc}</div>
+            </div>
+          </div>
+          <button class="buy-btn" style="background:${unlocked ? 'var(--nyc-blue)' : '#374151'};" ${unlocked ? '' : 'disabled'} onclick="travelToZone('${zone.id}')">
+            ${unlocked ? 'Travel' : 'Locked'}
+          </button>
+        `;
+        list.appendChild(card);
+      });
+
+      openSheet('zones-sheet');
+    }
+
+    function travelToZone(zoneId) {
+      const zone = NYC_ZONES.find(z => z.id === zoneId);
+      if (!zone || !isZoneUnlocked(zone)) return;
+      closeSheet('zones-sheet');
+      state.playerPos = { lat: zone.center[0], lng: zone.center[1] };
+      state.mapMarkers.player.setLatLng(zone.center);
+      map.flyTo(zone.center, 15, { duration: 0.7 });
+      spawnInitialWorld();
+      AudioEngine.playRadarPing();
+      document.getElementById('cur-neighborhood').innerText = zone.name;
+      showToast(`🚇 Arrived at ${zone.name}!`);
+    }
+
+    /* ==========================================================
+       SKIPPABLE TUTORIAL OVERLAY
+       ========================================================== */
+    const TUTORIAL_STEPS = [
+      {
+        icon: "🗺️",
+        title: "EXPLORE NYC & REFOCUS",
+        text: "Tap anywhere on the NYC street map to move your Exterminator 🧢. Lost on the map? Tap the 🎯 button on the top right anytime to refocus directly on your icon!"
+      },
+      {
+        icon: "🔒",
+        title: "RANK UP TO UNLOCK BOROUGHS",
+        text: "You start at LVL 1 in Midtown & Union Sq. Catch rats to earn XP, rank up, and unlock Downtown/Chinatown (LVL 2), Brooklyn (LVL 3), Central Park/Harlem (LVL 4), and Queens/Bronx (LVL 5)!"
+      },
+      {
+        icon: "🛒",
+        title: "TRASH CANS VS. BODEGA STORE",
+        text: "Rummage 🗑️ Trash Cans for common 🍕 Pizza Slices and loose coins (rare items are hard to find there!). Use earned 💵 Cash in the 🛒 Store to buy rare Bagels, BECs, Truffle Brie & Halal Platters!"
+      },
+      {
+        icon: "⚡",
+        title: "MINI-GAMES & STREET RISK",
+        text: "Throw bait to trigger a Popup Mini-Game (Catch, Word Hunt, Trivia, Battle, or Street Cleanup). Beat it to capture! Watch out: if you fail, street rats steal your cash, extra bait, and XP!"
+      }
+    ];
+
+    let tutorialStepIdx = 0;
+
+    window.maybeShowTutorial = function() {
+      if (!state.tutorialSeen) {
+        tutorialStepIdx = 0;
+        renderTutorialStep();
+        document.getElementById('tutorial-overlay').style.display = 'flex';
+      }
+    };
+
+    function replayTutorial() {
+      closeSheet('profile-sheet');
+      tutorialStepIdx = 0;
+      renderTutorialStep();
+      document.getElementById('tutorial-overlay').style.display = 'flex';
+    }
+
+    function renderTutorialStep() {
+      const s = TUTORIAL_STEPS[tutorialStepIdx];
+      document.getElementById('tut-icon').innerText = s.icon;
+      document.getElementById('tut-title').innerText = s.title;
+      document.getElementById('tut-text').innerText = s.text;
+
+      const dots = document.getElementById('tut-dots');
+      dots.innerHTML = TUTORIAL_STEPS.map((_, i) => `<div class="tut-dot ${i === tutorialStepIdx ? 'active' : ''}"></div>`).join('');
+
+      document.getElementById('tut-prev-btn').style.display = tutorialStepIdx > 0 ? 'inline-block' : 'none';
+      document.getElementById('tut-next-btn').innerText = tutorialStepIdx === TUTORIAL_STEPS.length - 1 ? "Let's Play!" : "Next";
+    }
+
+    function nextTutorialStep() {
+      AudioEngine.playFootstep();
+      if (tutorialStepIdx < TUTORIAL_STEPS.length - 1) {
+        tutorialStepIdx++;
+        renderTutorialStep();
+      } else {
+        skipTutorial();
+      }
+    }
+
+    function prevTutorialStep() {
+      if (tutorialStepIdx > 0) {
+        tutorialStepIdx--;
+        renderTutorialStep();
+      }
+    }
+
+    function skipTutorial() {
+      state.tutorialSeen = true;
+      saveState();
+      if (window.syncProfileToFirestore) window.syncProfileToFirestore(state);
+      document.getElementById('tutorial-overlay').style.display = 'none';
+    }
+
+    /* ==========================================================
+       UI & SHEETS (RATDEX, PROFILE, HUD, RISK TOGGLE)
        ========================================================== */
     function updateHud() {
+      const rareTotal = (state.bagelCount || 0) + (state.becCount || 0) + (state.brieCount || 0) + (state.platterCount || 0);
+      document.getElementById('money-count').innerText = state.money;
       document.getElementById('pizza-count').innerText = state.pizzaCount;
-      document.getElementById('bec-count').innerText = state.becCount;
-      document.getElementById('trainer-level').innerText = `LVL ${state.trainerLvl} • ${state.trainerXp} XP`;
+      document.getElementById('rare-bait-count').innerText = rareTotal;
+      document.getElementById('trainer-level').innerText = `LVL ${state.trainerLvl} • ${getRankTitle(state.trainerLvl)} • ${state.trainerXp} XP`;
     }
 
     function openRatDex() {
@@ -1980,12 +3467,27 @@
 
     function openProfile() {
       const uniqueSpecies = Object.keys(state.caughtRats).filter(k => state.caughtRats[k].count > 0).length;
+      document.getElementById('profile-title').innerText = getRankTitle(state.trainerLvl).toUpperCase();
+      document.getElementById('profile-rank-sub').innerText = `LVL ${state.trainerLvl} • ${state.trainerXp} XP`;
+      document.getElementById('stat-money').innerText = `$${state.money}`;
       document.getElementById('stat-total-caught').innerText = state.stats.totalCaught;
       document.getElementById('stat-species-discovered').innerText = `${uniqueSpecies} / ${RAT_SPECIES.length}`;
       document.getElementById('stat-pizza-thrown').innerText = state.stats.pizzaThrown;
       document.getElementById('stat-highest-cp').innerText = state.stats.highestCp > 0 ? `CP ${state.stats.highestCp}` : 'None';
-      
+
+      const riskBtn = document.getElementById('risk-toggle-btn');
+      riskBtn.innerText = state.stealPenaltyEnabled ? 'ON' : 'OFF';
+      riskBtn.style.background = state.stealPenaltyEnabled ? 'rgba(238,53,46,0.35)' : 'rgba(255,255,255,0.12)';
+
       openSheet('profile-sheet');
+    }
+
+    function toggleRiskPenalty() {
+      state.stealPenaltyEnabled = !state.stealPenaltyEnabled;
+      saveState();
+      if (window.syncProfileToFirestore) window.syncProfileToFirestore(state);
+      openProfile();
+      showToast(state.stealPenaltyEnabled ? "⚠️ Street Risk Penalties: ON" : "🛡️ Street Risk Penalties: OFF");
     }
 
     function openTrashStopModal() {
@@ -2006,7 +3508,7 @@
       toast.classList.add('show');
       setTimeout(() => {
         toast.classList.remove('show');
-      }, 2600);
+      }, 2800);
     }
 
     function toggleAudio() {
