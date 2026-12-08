@@ -28,6 +28,8 @@ try {
                 ".json" { "application/json; charset=utf-8" }
                 ".png"  { "image/png" }
                 ".jpg"  { "image/jpeg" }
+                ".webp" { "image/webp" }
+                ".mp3"  { "audio/mpeg" }
                 ".svg"  { "image/svg+xml" }
                 default { "application/octet-stream" }
             }

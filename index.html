@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Ratémon GO: NYC Subway Edition</title>
-  
+
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <!-- Google Fonts & Canvas Confetti -->
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Bungee&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Bungee&family=Rubik+Spray+Paint&display=swap"
+    rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -30,7 +33,8 @@
       padding: 0;
     }
 
-    body, html {
+    body,
+    html {
       width: 100%;
       height: 100%;
       overflow: hidden;
@@ -54,6 +58,138 @@
       background: #1a1e24;
     }
 
+    /* BLUE HARD-MIX GAUSSIAN FOCAL OVERLAY AROUND PLAYER */
+    #map-focal-overlay {
+      position: absolute;
+      inset: -24px;
+      z-index: 4;
+      pointer-events: none;
+      --px: 50%;
+      --py: 50%;
+      background: radial-gradient(circle at var(--px) var(--py),
+          rgba(190, 255, 110, 0.22) 0%,
+          rgba(255, 255, 255, 0) 14%,
+          rgba(64, 52, 255, 0.42) 34%,
+          rgba(72, 28, 255, 0.72) 68%,
+          rgba(52, 18, 220, 0.85) 100%);
+      mix-blend-mode: hard-light;
+      filter: blur(18px);
+      transition: background 0.12s linear;
+    }
+
+    .hud-icon-img {
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.7));
+    }
+
+    .bait-pill-img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      vertical-align: middle;
+    }
+
+    .throw-proj-img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.75));
+    }
+
+    .store-bait-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    .map-fab-btn.labeled {
+      width: 48px;
+      height: 48px;
+      flex-direction: column;
+      gap: 1px;
+      padding: 4px;
+    }
+
+    .map-fab-btn.labeled .fab-ico {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .map-fab-btn.labeled .fab-lbl {
+      font-size: 0.48rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      line-height: 1;
+      color: #e5e7eb;
+    }
+
+    .scan-splash-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .scan-splash-bg {
+      position: absolute;
+      width: 220px;
+      height: 76px;
+      background: radial-gradient(ellipse at center, rgba(37, 68, 255, 0.85) 0%, rgba(37, 68, 255, 0.65) 48%, rgba(37, 68, 255, 0) 74%);
+      filter: blur(5px);
+      transform: rotate(-4deg);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scan-splash-wrap .hud-btn {
+      position: relative;
+      z-index: 2;
+    }
+
+    .player-pin-svg-wrap {
+      position: relative;
+      width: 70px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.8));
+      animation: pin-bob 2s infinite ease-in-out;
+    }
+
+    .player-pin-svg-wrap::before {
+      content: '';
+      position: absolute;
+      width: 106px;
+      height: 106px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 255, 80, 0.55) 0%, rgba(190, 255, 80, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -45%);
+      pointer-events: none;
+    }
+
+    @keyframes pin-bob {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
     /* TOP HUD */
     .top-hud {
       position: absolute;
@@ -68,16 +204,17 @@
     }
 
     .trainer-pill {
-      background: var(--card-bg);
-      border: 2px solid var(--nyc-yellow);
+      background: linear-gradient(180deg, #1b1d24 0%, #101216 100%);
+      border: 2.5px solid var(--nyc-yellow);
       backdrop-filter: blur(10px);
-      border-radius: 50px;
-      padding: 6px 16px;
+      border-radius: 14px;
+      padding: 7px 14px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       pointer-events: auto;
+      cursor: pointer;
     }
 
     .badge-icon {
@@ -98,7 +235,7 @@
 
     .hud-resources {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       pointer-events: auto;
     }
 
@@ -107,13 +244,13 @@
       border: 1.5px solid rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(8px);
       border-radius: 30px;
-      padding: 6px 14px;
-      font-size: 0.82rem;
+      padding: 7px 16px;
+      font-size: 0.92rem;
       font-weight: 700;
       display: flex;
       align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      gap: 7px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
     }
 
     /* BOTTOM CONTROLS & RADAR */
@@ -131,16 +268,22 @@
     }
 
     .location-banner {
-      background: rgba(18, 19, 22, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
-      padding: 6px 18px;
-      font-size: 0.8rem;
-      color: #ddd;
-      backdrop-filter: blur(6px);
+      background: rgba(14, 16, 20, 0.96);
+      border: 2px solid var(--nyc-yellow);
+      border-radius: 12px;
+      padding: 7px 18px;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    .location-banner strong {
+      color: var(--nyc-yellow);
+      letter-spacing: 0.3px;
     }
 
     .nav-buttons {
@@ -161,7 +304,7 @@
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
       transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
@@ -205,10 +348,10 @@
     }
 
     .rat-marker-wrap {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
-      background: rgba(22, 24, 29, 0.85);
+      background: radial-gradient(circle, rgba(252, 204, 10, 0.35) 0%, rgba(18, 20, 26, 0.94) 78%);
       border: 2.5px solid var(--nyc-yellow);
       display: flex;
       justify-content: center;
@@ -217,7 +360,7 @@
       cursor: pointer;
       transition: transform 0.2s;
       animation: float-rat 3s infinite ease-in-out;
-      box-shadow: 0 4px 15px rgba(252, 204, 10, 0.4);
+      box-shadow: 0 4px 15px rgba(252, 204, 10, 0.45);
     }
 
     .rat-marker-wrap:hover {
@@ -230,39 +373,68 @@
     }
 
     .bin-marker-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: rgba(0, 57, 166, 0.8);
-      border: 2px solid #64b5f6;
+      width: 54px;
+      height: 54px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 1.5rem;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 57, 166, 0.5);
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.75));
       animation: bounce-bin 2.5s infinite;
     }
 
+    .bin-marker-wrap img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
     @keyframes pulse-ring {
-      0% { box-shadow: 0 0 0 0 rgba(0, 147, 60, 0.7); }
-      70% { box-shadow: 0 0 0 18px rgba(0, 147, 60, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(0, 147, 60, 0); }
+      0% {
+        box-shadow: 0 0 0 0 rgba(0, 147, 60, 0.7);
+      }
+
+      70% {
+        box-shadow: 0 0 0 18px rgba(0, 147, 60, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 147, 60, 0);
+      }
     }
 
     @keyframes float-rat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-7px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
     }
 
     @keyframes bounce-bin {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-4px) scale(1.05); }
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-4px) scale(1.05);
+      }
     }
 
     @keyframes glow-legendary {
-      from { box-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f; }
-      to { box-shadow: 0 0 20px #ff0055, 0 0 35px #ffe600; }
+      from {
+        box-shadow: 0 0 10px #ff007f, 0 0 20px #ff007f;
+      }
+
+      to {
+        box-shadow: 0 0 20px #ff0055, 0 0 35px #ffe600;
+      }
     }
 
     /* ENCOUNTER / CATCH MODAL */
@@ -286,8 +458,8 @@
     }
 
     .run-away-btn {
-      background: rgba(0,0,0,0.6);
-      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(0, 0, 0, 0.6);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
       color: white;
       padding: 8px 16px;
       border-radius: 20px;
@@ -347,54 +519,102 @@
     }
 
     @keyframes ring-shrink {
-      0% { width: 170px; height: 170px; opacity: 0.8; }
-      100% { width: 50px; height: 50px; opacity: 0.2; }
+      0% {
+        width: 170px;
+        height: 170px;
+        opacity: 0.8;
+      }
+
+      100% {
+        width: 50px;
+        height: 50px;
+        opacity: 0.2;
+      }
     }
 
     .wild-rat-avatar {
       font-size: 7.5rem;
-      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
+      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.8));
       animation: rat-idle 2.5s infinite ease-in-out;
       cursor: pointer;
     }
 
     @keyframes rat-idle {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      30% { transform: scale(1.05) rotate(-3deg); }
-      70% { transform: scale(0.98) rotate(3deg); }
+
+      0%,
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      30% {
+        transform: scale(1.05) rotate(-3deg);
+      }
+
+      70% {
+        transform: scale(0.98) rotate(3deg);
+      }
     }
 
     .wild-rat-info {
-      background: var(--card-bg);
+      background: rgba(18, 20, 26, 0.94);
       border: 2px solid var(--nyc-yellow);
-      border-radius: 16px;
-      padding: 10px 22px;
+      border-radius: 14px;
+      padding: 10px 30px;
       text-align: center;
-      margin-top: 15px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+      margin-top: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+      min-width: 220px;
     }
 
     .wild-rat-name {
-      font-family: 'Bungee', cursive;
-      font-size: 1.2rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.55rem;
       color: var(--nyc-yellow);
+      letter-spacing: 0.5px;
     }
 
     .wild-rat-stats {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       color: #bbb;
       margin-top: 2px;
+    }
+
+    .encounter-creature-img {
+      height: min(260px, 38vh);
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.85));
+    }
+
+    .rat-marker-img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+      filter: brightness(0) drop-shadow(0 0 2px rgba(252, 204, 10, 0.85));
+      opacity: 0.95;
+    }
+
+    .ratdex-creature-img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      margin: 6px 0;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
     }
 
     /* SLINGSHOT / PIZZA THROW SECTION */
     .throw-area {
       position: relative;
-      height: 220px;
+      height: 215px;
+      background: #14161d;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding-bottom: 24px;
+      justify-content: center;
+      padding: 14px 16px 18px;
       z-index: 20;
     }
 
@@ -405,8 +625,8 @@
     }
 
     .ammo-pill {
-      background: rgba(0,0,0,0.6);
-      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
       padding: 6px 14px;
       display: flex;
@@ -435,7 +655,7 @@
 
     .throw-projectile {
       font-size: 3.8rem;
-      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.6));
       transition: transform 0.1s;
     }
 
@@ -450,7 +670,10 @@
       position: absolute;
       inset: 0;
       z-index: 150;
-      background: rgba(10, 11, 14, 0.94);
+      background:
+        linear-gradient(rgba(14, 16, 20, 0.94), rgba(14, 16, 20, 0.96)),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 28px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px, transparent 1px, transparent 56px);
       backdrop-filter: blur(12px);
       display: none;
       flex-direction: column;
@@ -460,8 +683,13 @@
     }
 
     @keyframes slide-up {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
+      from {
+        transform: translateY(100%);
+      }
+
+      to {
+        transform: translateY(0);
+      }
     }
 
     .modal-header {
@@ -469,7 +697,7 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       margin-bottom: 20px;
     }
 
@@ -483,7 +711,7 @@
     }
 
     .close-sheet-btn {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       border: none;
       color: white;
       font-size: 1.4rem;
@@ -503,7 +731,7 @@
 
     .rat-card {
       background: var(--card-bg);
-      border: 1.5px solid rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
       padding: 14px;
       display: flex;
@@ -574,32 +802,13 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
       white-space: nowrap;
     }
 
     #action-toast.show {
       transform: translateX(-50%) translateY(0);
       opacity: 1;
-    }
-
-    /* SUBWAY MUSIC / SOUND TOGGLE */
-    .sound-btn {
-      position: absolute;
-      top: 80px;
-      right: 16px;
-      z-index: 15;
-      background: var(--card-bg);
-      border: 1.5px solid rgba(255,255,255,0.2);
-      color: white;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      font-size: 1.1rem;
     }
 
     /* CATCH ANIMATIONS */
@@ -613,8 +822,11 @@
     .gate-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 11, 14, 0.88);
-      backdrop-filter: blur(10px);
+      background:
+        radial-gradient(circle at 22% 38%, rgba(0, 45, 255, 0.55) 0%, rgba(0, 45, 255, 0) 38%),
+        radial-gradient(circle at 82% 55%, rgba(79, 70, 229, 0.42) 0%, rgba(79, 70, 229, 0) 42%),
+        rgba(8, 10, 14, 0.86);
+      backdrop-filter: blur(8px);
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -623,66 +835,81 @@
       animation: gateFadeIn 0.25s ease-out;
     }
 
-    @keyframes gateFadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
     .gate-card {
-      background: #181a20;
-      border: 2px solid var(--nyc-yellow);
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(14, 16, 20, 0.72) 0%, rgba(9, 10, 13, 0.85) 100%),
+        url('assets/grunge-texture.webp') center/cover no-repeat;
+      border: 3px solid var(--nyc-yellow);
+      outline: 2.5px solid rgba(252, 204, 10, 0.28);
+      outline-offset: 5px;
       width: 100%;
-      max-width: 440px;
+      max-width: 660px;
       border-radius: 24px;
-      padding: 30px 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      padding: 40px 36px 38px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.92), 0 0 45px rgba(0, 45, 255, 0.25);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 24px;
       color: #fff;
+      overflow: hidden;
     }
 
     .gate-header {
       text-align: center;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: center;
     }
 
-    .gate-icon {
-      font-size: 44px;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 4px 10px rgba(252, 204, 10, 0.3));
+    .gate-title-art {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      height: 115px;
+      background: linear-gradient(180deg, #ffe033 0%, #fccc0a 48%, #ff8800 100%);
+      -webkit-mask-image: url('assets/ratemon-title.png');
+      -webkit-mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-image: url('assets/ratemon-title.png');
+      mask-size: contain;
+      mask-repeat: no-repeat;
+      mask-position: center;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.85));
+      max-width: 510px;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.9));
     }
 
-    .gate-header h2 {
-      font-family: 'Bungee', cursive;
-      font-size: 1.4rem;
-      color: var(--nyc-yellow);
-      letter-spacing: 0.5px;
-      margin-bottom: 6px;
-    }
-
-    .gate-header p {
-      font-size: 0.85rem;
-      color: #bbb;
-      line-height: 1.4;
+    #graffiti-transition-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 10050;
+      pointer-events: none;
+      display: none;
     }
 
     .auth-tabs {
       display: flex;
       background: rgba(255, 255, 255, 0.08);
-      padding: 4px;
-      border-radius: 12px;
-      gap: 4px;
+      padding: 6px;
+      border-radius: 14px;
+      gap: 6px;
     }
 
     .tab-btn {
       flex: 1;
       border: none;
       background: transparent;
-      padding: 10px 14px;
-      font-size: 0.88rem;
+      padding: 14px 18px;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #aaa;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
       font-family: 'Fredoka', sans-serif;
       transition: all 0.15s ease;
@@ -697,7 +924,7 @@
     .tab-pane {
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
     }
 
     .tab-pane.active {
@@ -705,19 +932,19 @@
     }
 
     .input-label {
-      font-size: 0.85rem;
+      font-size: 1.1rem;
       font-weight: 600;
       color: #ddd;
     }
 
     .gate-input {
       width: 100%;
-      padding: 12px 16px;
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
-      border-radius: 12px;
-      font-size: 0.95rem;
+      padding: 16px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      font-size: 1.18rem;
       font-family: 'Fredoka', sans-serif;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.45);
       color: #fff;
       outline: none;
       transition: border-color 0.15s;
@@ -730,15 +957,15 @@
 
     .btn-gate-primary {
       width: 100%;
-      padding: 12px;
+      padding: 17px;
       background-color: var(--nyc-yellow);
       color: #121316;
       font-family: 'Bungee', cursive;
-      font-size: 1rem;
+      font-size: 1.35rem;
       border: none;
-      border-radius: 12px;
+      border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(252, 204, 10, 0.3);
+      box-shadow: 0 6px 18px rgba(252, 204, 10, 0.35);
       transition: transform 0.15s ease, filter 0.15s ease;
     }
 
@@ -781,7 +1008,8 @@
       margin: 4px 0;
     }
 
-    .divider::before, .divider::after {
+    .divider::before,
+    .divider::after {
       content: '';
       flex: 1;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
@@ -870,18 +1098,19 @@
     /* TOP-RIGHT FLOATING ACTION STACK (SOUND, REFOCUS, ZONES) */
     .floating-map-controls {
       position: absolute;
-      top: 78px;
+      top: 84px;
       right: 14px;
       z-index: 15;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 10px;
       pointer-events: auto;
     }
 
     .map-fab-btn {
       background: var(--card-bg);
-      border: 1.5px solid rgba(255,255,255,0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
       color: white;
       width: 42px;
       height: 42px;
@@ -891,7 +1120,7 @@
       align-items: center;
       cursor: pointer;
       font-size: 1.15rem;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
       transition: transform 0.15s, border-color 0.15s;
     }
 
@@ -907,19 +1136,35 @@
 
     /* LOCKED ZONE MARKER */
     .zone-lock-marker {
-      background: rgba(18, 19, 22, 0.92);
-      border: 2px solid var(--nyc-red);
+      background: rgba(12, 14, 18, 0.96);
+      border: 3px solid #ff3b30;
+      outline: 2px solid rgba(252, 204, 10, 0.65);
       color: #fff;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 0.72rem;
-      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 16px;
+      text-align: center;
       white-space: nowrap;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.7);
+      gap: 2px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.9), 0 0 18px rgba(255, 59, 48, 0.55);
       cursor: pointer;
+    }
+
+    .zone-lock-title {
+      font-family: 'Bungee', cursive;
+      font-size: 1.15rem;
+      color: var(--nyc-yellow);
+      letter-spacing: 1px;
+      line-height: 1.1;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    .zone-lock-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #fca5a5;
     }
 
     /* ENCOUNTER BAIT SELECTOR WRAP */
@@ -960,7 +1205,7 @@
       width: 100%;
       max-width: 420px;
       padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1013,7 +1258,7 @@
       position: relative;
       height: 220px;
       background: radial-gradient(circle, #2a2f3a 0%, #14171d 100%);
-      border: 2px solid rgba(255,255,255,0.12);
+      border: 2px solid rgba(255, 255, 255, 0.12);
       border-radius: 16px;
       overflow: hidden;
       cursor: crosshair;
@@ -1025,7 +1270,7 @@
       cursor: pointer;
       user-select: none;
       transition: left 0.22s ease-out, top 0.22s ease-out, transform 0.1s;
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8));
       padding: 6px;
     }
 
@@ -1042,8 +1287,8 @@
     }
 
     .mg-word-chip {
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       padding: 4px 12px;
       border-radius: 12px;
       font-weight: 700;
@@ -1069,7 +1314,7 @@
     .mg-letter-cell {
       aspect-ratio: 1;
       background: #252a34;
-      border: 1.5px solid rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -1100,7 +1345,7 @@
 
     /* Mini-Game 3: Trivia */
     .mg-trivia-q {
-      background: rgba(255,255,255,0.06);
+      background: rgba(255, 255, 255, 0.06);
       padding: 14px;
       border-radius: 14px;
       font-size: 0.95rem;
@@ -1117,8 +1362,8 @@
     .mg-trivia-btn {
       padding: 11px 14px;
       border-radius: 12px;
-      border: 1.5px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
       color: #fff;
       font-family: 'Fredoka', sans-serif;
       font-size: 0.9rem;
@@ -1142,10 +1387,10 @@
     .mg-battle-bar-wrap {
       width: 100%;
       height: 22px;
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.2);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
     }
 
     .mg-battle-bar-fill {
@@ -1177,7 +1422,7 @@
       position: relative;
       height: 215px;
       background: linear-gradient(180deg, #272b33 0%, #1d2026 100%);
-      border: 2px dashed rgba(255,255,255,0.18);
+      border: 2px dashed rgba(255, 255, 255, 0.18);
       border-radius: 16px;
       overflow: hidden;
     }
@@ -1188,7 +1433,7 @@
       cursor: pointer;
       user-select: none;
       transition: transform 0.15s, opacity 0.15s;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6));
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.6));
     }
 
     .mg-trash-item:hover {
@@ -1196,7 +1441,8 @@
     }
 
     /* STORE & ZONES CARDS */
-    .store-list, .zones-list {
+    .store-list,
+    .zones-list {
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1205,7 +1451,7 @@
 
     .store-item {
       background: var(--card-bg);
-      border: 1.5px solid rgba(255,255,255,0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
       padding: 14px;
       display: flex;
@@ -1240,11 +1486,30 @@
       text-transform: uppercase;
     }
 
-    .rarity-Common { background: #4b5563; color: #fff; }
-    .rarity-Uncommon { background: #00933c; color: #fff; }
-    .rarity-Rare { background: #0039a6; color: #fff; }
-    .rarity-Epic { background: #9333ea; color: #fff; }
-    .rarity-Legendary { background: #fccc0a; color: #121316; }
+    .rarity-Common {
+      background: #4b5563;
+      color: #fff;
+    }
+
+    .rarity-Uncommon {
+      background: #00933c;
+      color: #fff;
+    }
+
+    .rarity-Rare {
+      background: #0039a6;
+      color: #fff;
+    }
+
+    .rarity-Epic {
+      background: #9333ea;
+      color: #fff;
+    }
+
+    .rarity-Legendary {
+      background: #fccc0a;
+      color: #121316;
+    }
 
     .store-desc {
       font-size: 0.76rem;
@@ -1296,7 +1561,7 @@
       width: 100%;
       padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1312,7 +1577,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .tut-dot.active {
@@ -1331,7 +1596,7 @@
 
     .tut-skip-btn {
       background: transparent;
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       color: #bbb;
       padding: 9px 14px;
       border-radius: 10px;
@@ -1344,16 +1609,111 @@
       color: #fff;
       border-color: #fff;
     }
+
+    /* METRO TRASH STOP ALLEY REDESIGN */
+    #stop-sheet {
+      background:
+        radial-gradient(circle at 50% 44%, rgba(10, 12, 16, 0.32) 0%, rgba(6, 7, 10, 0.88) 85%),
+        url('assets/trash-bg-alley.jpg') center/cover no-repeat;
+      background: #06070a;
+      backdrop-filter: none;
+      --trash-bg: url('assets/trash-bg-alley.jpg');
+    }
+
+    #stop-sheet::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: var(--trash-bg);
+      background-size: cover;
+      background-position: center;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #stop-sheet::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, rgba(6, 7, 10, 0.15) 0%, rgba(4, 5, 8, 0.85) 85%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #stop-sheet>* {
+      position: relative;
+      z-index: 2;
+    }
+
+    #stop-sheet .modal-header {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .trash-stop-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px 16px 24px;
+    }
+
+    .trash-hero-img {
+      width: min(405px, 78vw);
+      max-height: 48vh;
+      height: auto;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 20px 32px rgba(0, 0, 0, 0.92));
+      animation: bounce-bin 3s infinite ease-in-out;
+    }
+
+    .trash-stop-desc {
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      max-width: 680px;
+      line-height: 1.4;
+      margin-bottom: 18px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      background: rgba(8, 10, 14, 0.55);
+      padding: 7px 16px;
+      border-radius: 12px;
+    }
+
+    .rummage-cta-btn {
+      background: linear-gradient(135deg, #fccc0a 0%, #ff6a00 65%, #e63900 100%);
+      border: 2px solid #ffe082;
+      color: #141210;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.5px;
+      padding: 15px 42px;
+      border-radius: 36px;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(255, 106, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .rummage-cta-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+      filter: brightness(1.08);
+    }
   </style>
 </head>
+
 <body>
+  <!-- GRAFFITI PAINT-OVER TRANSITION CANVAS -->
+  <canvas id="graffiti-transition-canvas"></canvas>
+
   <!-- WELCOME / GUEST & ACCOUNT GATE MODAL -->
   <div id="authGateModal" class="gate-overlay">
     <div class="gate-card">
       <div class="gate-header">
-        <div class="gate-icon">🐀🍕</div>
-        <h2>RATÉMON GO: NYC</h2>
-        <p>Choose how you want to patrol the NYC subway before entering the radar!</p>
+        <img class="gate-title-art" src="assets/ratemon-title.png?v=2" alt="RATÉMON GO">
       </div>
 
       <!-- Tabs -->
@@ -1365,7 +1725,8 @@
       <!-- Guest Pane -->
       <div id="guestSection" class="tab-pane active">
         <label for="guestNameInput" class="input-label">Enter your Exterminator name:</label>
-        <input type="text" id="guestNameInput" class="gate-input" placeholder="e.g. PizzaBoss, SplinterFan, Ash..." maxlength="20" autofocus>
+        <input type="text" id="guestNameInput" class="gate-input" placeholder="e.g. PizzaBoss, SplinterFan, Ash..."
+          maxlength="20" autofocus>
         <button id="enterAsGuestBtn" class="btn-gate-primary">ENTER RADAR</button>
       </div>
 
@@ -1373,10 +1734,14 @@
       <div id="accountSection" class="tab-pane">
         <button id="modalGoogleBtn" class="btn-google-large">
           <svg class="google-icon" viewBox="0 0 24 24" width="20" height="20">
-            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
-            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            <path fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+            <path fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+            <path fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+            <path fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
           </svg>
           Continue with Google
         </button>
@@ -1385,10 +1750,12 @@
 
         <form id="emailAuthForm" onsubmit="return false;" style="display:flex; flex-direction:column; gap:8px;">
           <input type="email" id="authEmail" class="gate-input" placeholder="Email address" autocomplete="email">
-          <input type="password" id="authPassword" class="gate-input" placeholder="Password (min 6 chars)" minlength="6" autocomplete="current-password">
+          <input type="password" id="authPassword" class="gate-input" placeholder="Password (min 6 chars)" minlength="6"
+            autocomplete="current-password">
           <div class="form-btn-group">
             <button type="button" id="emailSignInBtn" class="btn-subtle">Sign In</button>
-            <button type="button" id="emailSignUpBtn" class="btn-gate-primary" style="font-size:0.85rem;">Create Account</button>
+            <button type="button" id="emailSignUpBtn" class="btn-gate-primary" style="font-size:0.85rem;">Create
+              Account</button>
           </div>
         </form>
       </div>
@@ -1400,6 +1767,8 @@
   <div id="app-container">
     <!-- LEAFLET MAP OF NYC -->
     <div id="map"></div>
+    <!-- BLUE HARD-MIX FOCAL OVERLAY -->
+    <div id="map-focal-overlay"></div>
 
     <!-- TOP HUD -->
     <div class="top-hud">
@@ -1407,7 +1776,8 @@
         <div class="trainer-pill" onclick="openProfile()">
           <span class="badge-icon" id="trainer-avatar">🧢</span>
           <div class="trainer-info">
-            <h3 id="trainer-name-display">EXPERT EXTERMINATOR <span id="trainer-type-tag" class="trainer-badge-tag guest">GUEST</span></h3>
+            <h3 id="trainer-name-display">EXPERT EXTERMINATOR <span id="trainer-type-tag"
+                class="trainer-badge-tag guest">GUEST</span></h3>
             <p id="trainer-level">LVL 4 • 650 XP</p>
           </div>
         </div>
@@ -1416,53 +1786,52 @@
 
       <div class="hud-resources">
         <div class="resource-badge cash" title="Street Cash (Spend in Store)">
-          <span>💵</span>
+          <img class="hud-icon-img" src="assets/icon-cash.png" alt="Cash">
           <span>$<span id="money-count">50</span></span>
         </div>
         <div class="resource-badge" title="Plain Pizza Slices">
-          <span>🍕</span>
+          <img class="hud-icon-img" src="assets/icon-pizza.webp" alt="Pizza">
           <span id="pizza-count">20</span>
         </div>
         <div class="resource-badge" title="Special / Rare Baits Owned">
-          <span>🥪</span>
+          <img class="hud-icon-img" src="assets/icon-bec.png" alt="BEC">
           <span id="rare-bait-count">3</span>
         </div>
       </div>
     </div>
 
-    <!-- TOP-RIGHT FLOATING CONTROLS (AUDIO, REFOCUS, ZONES) -->
+    <!-- TOP-RIGHT FLOATING ACTION STACK (REFOCUS, ZONES, SOUND, RAT-DEX, TRASH CAN, STORE) -->
     <div class="floating-map-controls">
-      <button class="map-fab-btn sound-btn" onclick="toggleAudio()" title="Toggle Sound FX">🔊</button>
       <button class="map-fab-btn" onclick="refocusPlayer()" title="Refocus on Player Icon">🎯</button>
       <button class="map-fab-btn" onclick="openZonesModal()" title="NYC Zones & Rank Unlocks">🗺️</button>
+      <button class="map-fab-btn sound-btn" onclick="openAudioSettings()" title="Audio & Music Settings">🔊</button>
+      <button class="map-fab-btn labeled" onclick="openRatDex()" title="NYC Rat-Dex">
+        <span class="fab-ico">🐀</span>
+        <span class="fab-lbl">Rat-Dex</span>
+      </button>
+      <button class="map-fab-btn labeled" onclick="openTrashStopModal()" title="Metro Trash Can">
+        <span class="fab-ico">🗑️</span>
+        <span class="fab-lbl">Trash</span>
+      </button>
+      <button class="map-fab-btn labeled" onclick="openStoreModal()" title="Bodega Store">
+        <span class="fab-ico">🛒</span>
+        <span class="fab-lbl">Store</span>
+      </button>
     </div>
 
     <!-- BOTTOM HUD CONTROLS -->
     <div class="bottom-hud">
-      <div class="location-banner" onclick="openZonesModal()" style="cursor:pointer;" title="Click to view NYC Zone Unlocks">
+      <div class="location-banner" onclick="openZonesModal()" style="cursor:pointer;"
+        title="Click to view NYC Zone Unlocks">
         <span>📍 NYC Radar:</span>
         <strong id="cur-neighborhood">Times Sq - 42nd St</strong>
       </div>
 
-      <div class="nav-buttons">
-        <button class="hud-btn" onclick="openRatDex()">
-          <span class="btn-icon">🐀</span>
-          <span class="btn-label">Rat-Dex</span>
-        </button>
-
+      <div class="scan-splash-wrap">
+        <div class="scan-splash-bg"></div>
         <button class="hud-btn primary-btn" onclick="triggerRadarScan()">
           <span class="btn-icon">📡</span>
           <span class="btn-label">Scan</span>
-        </button>
-
-        <button class="hud-btn" onclick="openTrashStopModal()">
-          <span class="btn-icon">🗑️</span>
-          <span class="btn-label">Trash Can</span>
-        </button>
-
-        <button class="hud-btn" onclick="openStoreModal()">
-          <span class="btn-icon">🛒</span>
-          <span class="btn-label">Store</span>
         </button>
       </div>
     </div>
@@ -1476,11 +1845,11 @@
         <button class="run-away-btn" onclick="escapeEncounter()">🏃 RUN AWAY</button>
         <div style="display:flex; gap:8px;">
           <div class="resource-badge cash">
-            <span>💵</span>
+            <img class="hud-icon-img" src="assets/icon-cash.png" alt="Cash">
             <span>$<span id="encounter-money-left">50</span></span>
           </div>
           <div class="resource-badge">
-            <span id="encounter-bait-badge-icon">🍕</span>
+            <img class="hud-icon-img" id="encounter-bait-badge-icon" src="assets/icon-pizza.webp" alt="Bait">
             <span id="encounter-bait-left">20</span>
           </div>
         </div>
@@ -1490,7 +1859,7 @@
       <div class="catch-arena" id="encounter-arena-wrap">
         <div id="encounter-map-bg"></div>
         <div class="encounter-map-overlay"></div>
-        
+
         <div class="wild-rat-container" id="wild-rat-box">
           <div class="target-ring" id="target-ring"></div>
           <div class="wild-rat-avatar" id="encounter-avatar">🐀</div>
@@ -1530,14 +1899,17 @@
     <div id="tutorial-overlay">
       <div class="tutorial-card">
         <div style="font-size: 3.2rem;" id="tut-icon">🗺️</div>
-        <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow); font-size: 1.2rem;" id="tut-title">WELCOME TO NYC PATROL</h2>
+        <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow); font-size: 1.2rem;" id="tut-title">WELCOME TO NYC
+          PATROL</h2>
         <p style="color: #d1d5db; font-size: 0.9rem; line-height: 1.5;" id="tut-text"></p>
         <div class="tut-dots" id="tut-dots"></div>
         <div class="tut-actions">
           <button class="tut-skip-btn" onclick="skipTutorial()">Skip Tutorial</button>
           <div style="display:flex; gap:8px;">
-            <button class="tut-skip-btn" id="tut-prev-btn" onclick="prevTutorialStep()" style="display:none;">Back</button>
-            <button class="btn-gate-primary" style="width:auto; padding:10px 20px; font-size:0.85rem;" id="tut-next-btn" onclick="nextTutorialStep()">Next</button>
+            <button class="tut-skip-btn" id="tut-prev-btn" onclick="prevTutorialStep()"
+              style="display:none;">Back</button>
+            <button class="btn-gate-primary" style="width:auto; padding:10px 20px; font-size:0.85rem;" id="tut-next-btn"
+              onclick="nextTutorialStep()">Next</button>
           </div>
         </div>
       </div>
@@ -1564,11 +1936,13 @@
         </div>
         <button class="close-sheet-btn" onclick="closeSheet('store-sheet')">✕</button>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(74,222,128,0.12); border:1px solid rgba(74,222,128,0.35); border-radius:14px; padding:12px 16px; margin-bottom:16px;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; background:rgba(74,222,128,0.12); border:1px solid rgba(74,222,128,0.35); border-radius:14px; padding:12px 16px; margin-bottom:16px;">
         <span style="font-size:0.9rem; color:#d1d5db;">Your Street Cash:</span>
         <strong style="font-size:1.25rem; color:#4ade80;">💵 $<span id="store-money-balance">50</span></strong>
       </div>
-      <p style="font-size:0.82rem; color:#aaa; margin-bottom:14px;">Rare baits give bonus time & special assists during Catch Mini-Games. Trash cans rarely drop these!</p>
+      <p style="font-size:0.82rem; color:#aaa; margin-bottom:14px;">Rare baits give bonus time & special assists during
+        Catch Mini-Games. Trash cans rarely drop these!</p>
       <div class="store-list" id="store-items-list">
         <!-- Rendered by JS -->
       </div>
@@ -1582,7 +1956,8 @@
         </div>
         <button class="close-sheet-btn" onclick="closeSheet('zones-sheet')">✕</button>
       </div>
-      <p style="font-size:0.85rem; color:#bbb; margin-bottom:16px;">Level up by catching rats to raise your Exterminator Rank and unlock new NYC boroughs & high-CP spawns!</p>
+      <p style="font-size:0.85rem; color:#bbb; margin-bottom:16px;">Level up by catching rats to raise your Exterminator
+        Rank and unlock new NYC boroughs & high-CP spawns!</p>
       <div class="zones-list" id="zones-list">
         <!-- Rendered by JS -->
       </div>
@@ -1596,11 +1971,14 @@
         </div>
         <button class="close-sheet-btn" onclick="closeSheet('stop-sheet')">✕</button>
       </div>
-      <div style="text-align: center; padding: 30px 10px;">
-        <div style="font-size: 6rem; margin-bottom: 20px; animation: bounce-bin 2s infinite;">🗑️</div>
-        <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow); margin-bottom: 8px;" id="trash-stop-name">42nd St Garbage Can</h2>
-        <p style="color: #aaa; margin-bottom: 24px;">Rummage for common 🍕 Pizza Slices & loose coins. Rare items like Bagels or BECs are much harder to find here—visit the 🛒 Store for guaranteed rare baits!</p>
-        <button class="hud-btn primary-btn" style="width: auto; padding: 12px 36px; border-radius: 30px; margin: 0 auto; font-size: 1.1rem;" onclick="spinTrashCan()">
+      <div class="trash-stop-stage">
+        <img class="trash-hero-img" src="assets/trash-can.png" alt="NYC Garbage Can">
+        <h2
+          style="font-family: 'Bungee'; color: var(--nyc-yellow); font-size: 1.55rem; margin-bottom: 10px; text-shadow: 0 3px 10px rgba(0,0,0,0.95);"
+          id="trash-stop-name">42ND ST GARBAGE CAN</h2>
+        <p class="trash-stop-desc">Rummage for common 🍕 Pizza Slices &amp; loose coins. Rare items like Bagels or BECs
+          are much harder to find here—visit the 🛒 Store for guaranteed rare baits!</p>
+        <button class="rummage-cta-btn" onclick="spinTrashCan()">
           RUMMAGE FOR FOOD!
         </button>
       </div>
@@ -1618,8 +1996,9 @@
         <div style="font-size: 4.5rem; margin-bottom: 8px;">🦺</div>
         <h2 style="font-family: 'Bungee'; color: var(--nyc-yellow);" id="profile-title">ROOKIE EXTERMINATOR</h2>
         <p style="color: #aaa; margin-bottom: 18px;" id="profile-rank-sub">LVL 1 • Patrolling NYC</p>
-        
-        <div style="background: rgba(255,255,255,0.05); padding: 18px; border-radius: 16px; margin-bottom: 16px; text-align: left;">
+
+        <div
+          style="background: rgba(255,255,255,0.05); padding: 18px; border-radius: 16px; margin-bottom: 16px; text-align: left;">
           <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
             <span>Street Cash:</span>
             <strong id="stat-money" style="color: #4ade80;">$50</strong>
@@ -1643,21 +2022,74 @@
         </div>
 
         <!-- STREET RISK PENALTY OPTION -->
-        <div style="background: rgba(238,53,46,0.1); border: 1px solid rgba(238,53,46,0.35); padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center; text-align:left; gap:10px;">
+        <div
+          style="background: rgba(238,53,46,0.1); border: 1px solid rgba(238,53,46,0.35); padding: 14px 16px; border-radius: 14px; margin-bottom: 18px; display:flex; justify-content:space-between; align-items:center; text-align:left; gap:10px;">
           <div>
             <div style="font-weight:700; font-size:0.9rem; color:#ff8b88;">⚠️ Street Risk Penalties</div>
             <div style="font-size:0.75rem; color:#ccc;">If a catch fails, rats steal $, extra bait & XP!</div>
           </div>
-          <button id="risk-toggle-btn" class="switch-user-btn" style="padding:7px 14px; font-size:0.8rem;" onclick="toggleRiskPenalty()">ON</button>
+          <button id="risk-toggle-btn" class="switch-user-btn" style="padding:7px 14px; font-size:0.8rem;"
+            onclick="toggleRiskPenalty()">ON</button>
         </div>
 
         <div style="display:flex; gap:10px;">
           <button class="run-away-btn" style="flex:1; padding: 12px;" onclick="replayTutorial()">📖 TUTORIAL</button>
-          <button class="run-away-btn" style="flex:1; padding: 12px;" onclick="closeSheet('profile-sheet')">CLOSE</button>
+          <button class="run-away-btn" style="flex:1; padding: 12px;"
+            onclick="closeSheet('profile-sheet')">CLOSE</button>
         </div>
       </div>
     </div>
 
+  </div>
+
+  <!-- BACKGROUND MUSIC AUDIO ELEMENT -->
+  <audio id="bgm-audio" src="assets/bgm-nyc.mp3" loop preload="auto"></audio>
+
+  <!-- AUDIO SETTINGS MODAL -->
+  <div class="modal-sheet" id="audio-sheet" style="justify-content:center; align-items:center;">
+    <div class="tutorial-card" style="max-width:400px; text-align:left;">
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.12); padding-bottom:12px;">
+        <h2 style="font-family:'Bungee'; color:var(--nyc-yellow); font-size:1.15rem;">🔊 AUDIO SETTINGS</h2>
+        <button class="close-sheet-btn" onclick="closeSheet('audio-sheet')">✕</button>
+      </div>
+
+      <!-- Background Music Toggle -->
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:12px 14px; border-radius:12px;">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">🎵 Background Music</div>
+          <div style="font-size:0.75rem; color:#aaa;">Funky NYC street soundtrack</div>
+        </div>
+        <button id="bgm-toggle-btn" class="switch-user-btn" style="padding:7px 14px; font-size:0.82rem;"
+          onclick="toggleMusic()">ON</button>
+      </div>
+
+      <!-- Music Volume Slider -->
+      <div style="background:rgba(255,255,255,0.05); padding:12px 14px; border-radius:12px;">
+        <div
+          style="display:flex; justify-content:space-between; margin-bottom:8px; font-size:0.88rem; font-weight:600;">
+          <span>Music Volume</span>
+          <span id="bgm-vol-label" style="color:var(--nyc-yellow);">40%</span>
+        </div>
+        <input type="range" id="bgm-vol-slider" min="0" max="100" value="40" oninput="setMusicVolume(this.value)"
+          style="width:100%; accent-color:var(--nyc-yellow); cursor:pointer;">
+      </div>
+
+      <!-- Sound FX Toggle -->
+      <div
+        style="display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:12px 14px; border-radius:12px;">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem;">⚡ Sound Effects</div>
+          <div style="font-size:0.75rem; color:#aaa;">Throws, squeaks, mini-games &amp; catches</div>
+        </div>
+        <button id="sfx-toggle-btn" class="switch-user-btn" style="padding:7px 14px; font-size:0.82rem;"
+          onclick="toggleAudio()">ON</button>
+      </div>
+
+      <button class="btn-gate-primary" style="font-size:0.95rem; padding:12px;"
+        onclick="closeSheet('audio-sheet')">DONE</button>
+    </div>
   </div>
 
   <!-- Leaflet JS -->
@@ -1666,24 +2098,24 @@
   <!-- Firebase Scripts (Modular SDK) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-    import { 
-      getFirestore, 
-      collection, 
-      addDoc, 
+    import {
+      getFirestore,
+      collection,
+      addDoc,
       doc,
       setDoc,
       getDoc,
-      serverTimestamp 
+      serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
-    import { 
-      getAuth, 
-      signInWithPopup, 
-      GoogleAuthProvider, 
+    import {
+      getAuth,
+      signInWithPopup,
+      GoogleAuthProvider,
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
       updateProfile,
-      signOut, 
-      onAuthStateChanged 
+      signOut,
+      onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
 
     // Firebase configuration
@@ -1705,7 +2137,7 @@
     window.gameUser = null; // { uid, name, photo, isGuest }
 
     // Expose Firebase helpers globally for game integration
-    window.syncProfileToFirestore = async function(playerState) {
+    window.syncProfileToFirestore = async function (playerState) {
       try {
         const u = window.gameUser;
         if (u && !u.isGuest && u.uid) {
@@ -1732,7 +2164,7 @@
       }
     };
 
-    window.recordCatchToFirestore = async function(rat, playerState) {
+    window.recordCatchToFirestore = async function (rat, playerState) {
       try {
         const u = window.gameUser;
         // 1. Record event to 'catches' log collection
@@ -1774,12 +2206,12 @@
     const authPassword = document.getElementById('authPassword');
     const gateErrorMsg = document.getElementById('gateErrorMsg');
 
-    window.openGateModal = function() {
+    window.openGateModal = function () {
       authGateModal.style.display = 'flex';
       clearError();
     };
 
-    window.closeGateModal = function() {
+    window.closeGateModal = function () {
       authGateModal.style.display = 'none';
     };
 
@@ -1810,20 +2242,29 @@
       clearError();
     });
 
-    // Enter as Guest
+    // Enter as Guest (always starts with a fresh slate)
     function enterAsGuest() {
       const name = guestNameInput.value.trim() || 'Guest Exterminator';
-      sessionStorage.setItem('ratemon_guest_name', name);
       window.gameUser = {
         uid: 'guest_' + Math.random().toString(36).substring(2, 9),
         name: name,
         photo: null,
         isGuest: true
       };
+      if (window.resetStateToFresh) window.resetStateToFresh();
       updateUserDisplay();
-      closeGateModal();
-      if (window.showToast) window.showToast(`Welcome, ${name}! Patrol active.`);
-      if (window.maybeShowTutorial) window.maybeShowTutorial();
+
+      if (window.playGraffitiTransition) {
+        window.playGraffitiTransition(() => {
+          closeGateModal();
+          if (window.showToast) window.showToast(`Welcome, ${name}! Fresh guest patrol started.`);
+          if (window.maybeShowTutorial) window.maybeShowTutorial();
+        });
+      } else {
+        closeGateModal();
+        if (window.showToast) window.showToast(`Welcome, ${name}! Fresh guest patrol started.`);
+        if (window.maybeShowTutorial) window.maybeShowTutorial();
+      }
     }
 
     enterAsGuestBtn.addEventListener('click', enterAsGuest);
@@ -1831,13 +2272,39 @@
       if (e.key === 'Enter') enterAsGuest();
     });
 
+    function formatAuthError(err) {
+      const code = err && err.code ? err.code : '';
+      if (code === 'auth/operation-not-allowed') {
+        return 'Email/Password sign-in is not enabled in Firebase Console (Authentication → Sign-in method → Email/Password).';
+      }
+      if (code === 'auth/email-already-in-use') {
+        return 'An account with this email already exists. Try clicking "Sign In" instead.';
+      }
+      if (code === 'auth/invalid-email') {
+        return 'Please enter a valid email address.';
+      }
+      if (code === 'auth/weak-password') {
+        return 'Password must be at least 6 characters.';
+      }
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'Incorrect email or password.';
+      }
+      if (code === 'auth/unauthorized-domain') {
+        return 'This domain is not authorized in Firebase Console (Authentication → Settings → Authorized domains).';
+      }
+      return err && err.message ? err.message : 'Authentication failed.';
+    }
+
     // Google Sign-In
     modalGoogleBtn.addEventListener('click', async () => {
       try {
         clearError();
+        modalGoogleBtn.disabled = true;
         await signInWithPopup(auth, googleProvider);
       } catch (err) {
-        showError(err.message);
+        showError(formatAuthError(err));
+      } finally {
+        modalGoogleBtn.disabled = false;
       }
     });
 
@@ -1848,9 +2315,14 @@
       if (!email || !pass) return showError("Please provide both email and password.");
       try {
         clearError();
+        emailSignInBtn.disabled = true;
+        emailSignInBtn.textContent = "Signing in...";
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        showError(err.message);
+        showError(formatAuthError(err));
+      } finally {
+        emailSignInBtn.disabled = false;
+        emailSignInBtn.textContent = "Sign In";
       }
     });
 
@@ -1862,11 +2334,39 @@
       if (pass.length < 6) return showError("Password must be at least 6 characters.");
       try {
         clearError();
+        emailSignUpBtn.disabled = true;
+        emailSignUpBtn.textContent = "Creating...";
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         const namePart = email.split('@')[0];
         await updateProfile(cred.user, { displayName: namePart });
+        if (window.gameUser) {
+          window.gameUser.name = namePart;
+          updateUserDisplay();
+        }
+        // Create initial Firestore profile immediately on sign-up
+        await setDoc(doc(db, "ratemon_profiles", cred.user.uid), {
+          name: namePart,
+          email: email,
+          createdAt: serverTimestamp(),
+          lastPlayed: serverTimestamp(),
+          trainerLvl: 1,
+          trainerXp: 0,
+          money: 50,
+          pizzaCount: 20,
+          bagelCount: 1,
+          becCount: 2,
+          brieCount: 0,
+          platterCount: 0,
+          stealPenaltyEnabled: true,
+          tutorialSeen: false,
+          stats: { totalCaught: 0, pizzaThrown: 0, highestCp: 0 },
+          caughtRats: {}
+        }, { merge: true });
       } catch (err) {
-        showError(err.message);
+        showError(formatAuthError(err));
+      } finally {
+        emailSignUpBtn.disabled = false;
+        emailSignUpBtn.textContent = "Create Account";
       }
     });
 
@@ -1939,6 +2439,7 @@
         id: "pizza_rat",
         name: "Pizza Rat",
         avatar: "🍕🐀",
+        img: "assets/creature-pizza-rat.png",
         borough: "Manhattan",
         rarity: "Common",
         baseCp: 180,
@@ -1948,6 +2449,7 @@
         id: "sewer_behemoth",
         name: "Sewer Behemoth",
         avatar: "🦝🐀",
+        img: "assets/creature-sewer-behemoth.png",
         borough: "Bronx",
         rarity: "Rare",
         baseCp: 620,
@@ -1957,6 +2459,7 @@
         id: "wall_street_broker",
         name: "Wall St. Mole-Rat",
         avatar: "💼🐀",
+        img: "assets/creature-wallst-rat.png",
         borough: "Financial Dist.",
         rarity: "Uncommon",
         baseCp: 340,
@@ -1966,6 +2469,7 @@
         id: "subway_surfer",
         name: "Third-Rail Surfer",
         avatar: "⚡🐀",
+        img: "assets/creature-surfer-rat.png",
         borough: "Queens",
         rarity: "Rare",
         baseCp: 540,
@@ -1975,6 +2479,7 @@
         id: "bodega_cat_tamer",
         name: "Bodega Kingpin",
         avatar: "👑🐀",
+        img: "assets/creature-kingpin-rat.png",
         borough: "Brooklyn",
         rarity: "Epic",
         baseCp: 780,
@@ -1984,6 +2489,7 @@
         id: "halal_cart_lurker",
         name: "White-Sauce Lurker",
         avatar: "🥙🐀",
+        img: "assets/creature-halal-lurker.png",
         borough: "Midtown",
         rarity: "Common",
         baseCp: 220,
@@ -1993,6 +2499,7 @@
         id: "central_park_druid",
         name: "Central Park Druid",
         avatar: "🍂🐀",
+        img: "assets/creature-park-druid.png",
         borough: "Central Park",
         rarity: "Uncommon",
         baseCp: 390,
@@ -2002,6 +2509,7 @@
         id: "timbs_rat",
         name: "Deadass Timbs Rat",
         avatar: "🥾🐀",
+        img: "assets/creature-timbs-rat.png",
         borough: "Staten Island",
         rarity: "Epic",
         baseCp: 850,
@@ -2011,6 +2519,7 @@
         id: "chopped_cheese_fiend",
         name: "Chopped Cheese Fiend",
         avatar: "🍔🐀",
+        img: "assets/creature-chopped-cheese.png",
         borough: "Harlem",
         rarity: "Rare",
         baseCp: 670,
@@ -2020,6 +2529,7 @@
         id: "coned_steamer",
         name: "ConEd Steam Pipe Ghoul",
         avatar: "♨️🐀",
+        img: "assets/creature-coned-steamer.png",
         borough: "Lower East Side",
         rarity: "Uncommon",
         baseCp: 410,
@@ -2029,6 +2539,7 @@
         id: "broadway_diva",
         name: "Broadway Chorus Rat",
         avatar: "🎭🐀",
+        img: "assets/creature-broadway-rat.png",
         borough: "Theater District",
         rarity: "Rare",
         baseCp: 510,
@@ -2038,10 +2549,31 @@
         id: "master_splinter_nyc",
         name: "Sensei of Canal St",
         avatar: "🥋🐀",
+        img: "assets/creature-sensei-rat.png",
         borough: "Chinatown",
         rarity: "Legendary",
         baseCp: 1350,
         desc: "Ancient master of subway ninjutsu. Trains teenage mutant turtles."
+      },
+      {
+        id: "street_kat",
+        name: "Street KAT",
+        avatar: "🐱",
+        img: "assets/creature-street-kat.png",
+        borough: "Upper East Side",
+        rarity: "Uncommon",
+        baseCp: 420,
+        desc: "Rocking a pink ski mask on Lexington Ave. Runs the bodega stoop and never pays subway fare."
+      },
+      {
+        id: "bodega_cat",
+        name: "Bodega Cat",
+        avatar: "🧢🐱",
+        img: "assets/creature-bodega-cat.png",
+        borough: "Brooklyn",
+        rarity: "Rare",
+        baseCp: 640,
+        desc: "Backwards blue cap and gold bell chain. Sleeps on the Wonder Bread aisle and guards the chopped cheese grill."
       }
     ];
 
@@ -2057,7 +2589,19 @@
       { name: "Astoria Ditmars", lat: 40.7750, lng: -73.9120 }
     ];
 
-    /* NYC ZONES & RANK UNLOCK SYSTEM */
+    function pointInPoly(lat, lng, poly) {
+      let inside = false;
+      for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+        const yi = poly[i][0], xi = poly[i][1];
+        const yj = poly[j][0], xj = poly[j][1];
+        const intersect = ((yi > lat) !== (yj > lat)) &&
+          (lng < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+        if (intersect) inside = !inside;
+      }
+      return inside;
+    }
+
+    /* NYC ZONES & RANK UNLOCK SYSTEM (Shoreline-Fitted Polygons) */
     const NYC_ZONES = [
       {
         id: "midtown",
@@ -2065,9 +2609,14 @@
         reqLvl: 1,
         rank: "Rookie Exterminator",
         center: [40.7535, -73.9855],
-        bounds: [[40.733, -74.015], [40.770, -73.960]],
+        bounds: [[40.733, -74.012], [40.768, -73.960]],
+        // 14th St to 59th St, tracing Hudson River & East River Manhattan shorelines
+        poly: [
+          [40.7420, -74.0085], [40.7505, -74.0068], [40.7580, -74.0032], [40.7642, -73.9990], [40.7715, -73.9942],
+          [40.7595, -73.9615], [40.7518, -73.9675], [40.7450, -73.9718], [40.7365, -73.9746], [40.7318, -73.9756]
+        ],
         desc: "Starter subway patrol around Times Sq, Herald Sq, Grand Central & Union Sq.",
-        match: (lat, lng) => lat >= 40.733 && lat <= 40.770 && lng >= -74.015 && lng <= -73.960
+        match: function (lat, lng) { return pointInPoly(lat, lng, this.poly); }
       },
       {
         id: "downtown",
@@ -2075,9 +2624,15 @@
         reqLvl: 2,
         rank: "Subway Scout",
         center: [40.7185, -73.9980],
-        bounds: [[40.700, -74.022], [40.733, -73.972]],
+        bounds: [[40.700, -74.020], [40.742, -73.972]],
+        // Below 14th St tracing Hudson River -> Battery Park -> East River shoreline
+        poly: [
+          [40.7420, -74.0085], [40.7318, -73.9756], [40.7225, -73.9735], [40.7128, -73.9775],
+          [40.7095, -73.9880], [40.7062, -73.9985], [40.7025, -74.0085], [40.7010, -74.0155],
+          [40.7085, -74.0172], [40.7185, -74.0145], [40.7295, -74.0112], [40.7375, -74.0098]
+        ],
         desc: "SoHo, Washington Sq, Canal St & Financial District—home to Sensei of Canal St!",
-        match: (lat, lng) => lat >= 40.700 && lat < 40.733 && lng >= -74.022 && lng <= -73.972
+        match: function (lat, lng) { return pointInPoly(lat, lng, this.poly); }
       },
       {
         id: "brooklyn",
@@ -2085,9 +2640,16 @@
         reqLvl: 3,
         rank: "Bodega Regular",
         center: [40.7120, -73.9520],
-        bounds: [[40.640, -73.972], [40.738, -73.880]],
+        bounds: [[40.640, -74.018], [40.738, -73.880]],
+        // Greenpoint -> Williamsburg -> DUMBO -> Brooklyn Heights -> Red Hook shoreline
+        poly: [
+          [40.7370, -73.9555], [40.7330, -73.9615], [40.7235, -73.9625], [40.7130, -73.9680],
+          [40.7060, -73.9700], [40.7042, -73.9865], [40.7010, -73.9965], [40.6925, -74.0015],
+          [40.6805, -74.0110], [40.6680, -74.0165], [40.6450, -74.0120], [40.6450, -73.8850],
+          [40.7280, -73.8850], [40.7365, -73.9380]
+        ],
         desc: "Cross the East River for Bedford Ave & Bodega Kingpin turf.",
-        match: (lat, lng) => (lat >= 40.640 && lat <= 40.738 && lng > -73.972 && lng <= -73.880) || (lat >= 40.640 && lat < 40.700 && lng >= -74.022 && lng <= -73.880)
+        match: function (lat, lng) { return pointInPoly(lat, lng, this.poly); }
       },
       {
         id: "uptown",
@@ -2095,9 +2657,16 @@
         reqLvl: 4,
         rank: "Borough Patrol",
         center: [40.7960, -73.9550],
-        bounds: [[40.770, -74.000], [40.845, -73.925]],
+        bounds: [[40.759, -73.995], [40.845, -73.928]],
+        // Above 59th St tracing Upper West Side Hudson coast -> Harlem River -> Upper East Side coast
+        poly: [
+          [40.7715, -73.9942], [40.7830, -73.9865], [40.7955, -73.9775], [40.8110, -73.9655],
+          [40.8280, -73.9545], [40.8440, -73.9445], [40.8430, -73.9335], [40.8220, -73.9340],
+          [40.8080, -73.9330], [40.7950, -73.9310], [40.7820, -73.9430], [40.7710, -73.9490],
+          [40.7595, -73.9615]
+        ],
         desc: "Patrol Central Park trails & Harlem chopped-cheese territory.",
-        match: (lat, lng) => lat > 40.770 && lat <= 40.845 && lng >= -74.000 && lng <= -73.925
+        match: function (lat, lng) { return pointInPoly(lat, lng, this.poly); }
       },
       {
         id: "outer",
@@ -2105,9 +2674,15 @@
         reqLvl: 5,
         rank: "Chief Exterminator",
         center: [40.7750, -73.9120],
-        bounds: [[40.738, -73.925], [40.855, -73.820]],
+        bounds: [[40.738, -73.960], [40.855, -73.820]],
+        // Long Island City -> Astoria -> Steinway -> Bronx East River coast
+        poly: [
+          [40.7405, -73.9585], [40.7495, -73.9580], [40.7575, -73.9525], [40.7685, -73.9410],
+          [40.7790, -73.9310], [40.7885, -73.9150], [40.7960, -73.9250], [40.8150, -73.9280],
+          [40.8520, -73.9240], [40.8520, -73.8250], [40.7380, -73.8250], [40.7380, -73.9450]
+        ],
         desc: "Master rank territory! Third-Rail Surfers & Sewer Behemoths roam here.",
-        match: (lat, lng) => lat >= 40.635 && lat <= 40.860 && lng >= -74.035 && lng <= -73.815
+        match: function (lat, lng) { return pointInPoly(lat, lng, this.poly); }
       }
     ];
 
@@ -2120,11 +2695,11 @@
 
     /* BAIT & STORE CATALOG */
     const BAITS = [
-      { id: 'pizza',   field: 'pizzaCount',   name: 'Dollar Slice',        icon: '🍕', price: 8,   rarity: 'Common',    timeBonus: 0, assistLevel: 0, desc: 'Standard NYC slice. No extra mini-game assist.' },
-      { id: 'bagel',   field: 'bagelCount',   name: 'Everything Bagel',    icon: '🥯', price: 18,  rarity: 'Uncommon',  timeBonus: 2, assistLevel: 1, desc: '+2s mini-game time & lighter challenge.' },
-      { id: 'bec',     field: 'becCount',     name: 'Bacon Egg & Cheese',  icon: '🥪', price: 35,  rarity: 'Rare',      timeBonus: 4, assistLevel: 2, desc: '+4s timer & strong mini-game assist!' },
-      { id: 'brie',    field: 'brieCount',    name: 'Truffle Brie',        icon: '🧀', price: 75,  rarity: 'Epic',      timeBonus: 6, assistLevel: 3, desc: '+6s timer & major assist (highlights/clears).' },
-      { id: 'platter', field: 'platterCount', name: 'Golden Halal Platter',icon: '👑', price: 150, rarity: 'Legendary', timeBonus: 8, assistLevel: 4, desc: 'Legendary bait! +8s, max assist & 2x Cash!' }
+      { id: 'pizza', field: 'pizzaCount', name: 'Dollar Slice', icon: '🍕', img: 'assets/icon-pizza.webp', price: 8, rarity: 'Common', timeBonus: 0, assistLevel: 0, desc: 'Standard NYC slice. No extra mini-game assist.' },
+      { id: 'bagel', field: 'bagelCount', name: 'Everything Bagel', icon: '🥯', img: 'assets/icon-bagel.png', price: 18, rarity: 'Uncommon', timeBonus: 2, assistLevel: 1, desc: '+2s mini-game time & lighter challenge.' },
+      { id: 'bec', field: 'becCount', name: 'Bacon Egg & Cheese', icon: '🥪', img: 'assets/icon-bec.png', price: 35, rarity: 'Rare', timeBonus: 4, assistLevel: 2, desc: '+4s timer & strong mini-game assist!' },
+      { id: 'brie', field: 'brieCount', name: 'Truffle Brie', icon: '🧀', img: 'assets/icon-brie.png', price: 75, rarity: 'Epic', timeBonus: 6, assistLevel: 3, desc: '+6s timer & major assist (highlights/clears).' },
+      { id: 'platter', field: 'platterCount', name: 'Golden Halal Platter', icon: '👑', img: 'assets/icon-platter.png', price: 150, rarity: 'Legendary', timeBonus: 8, assistLevel: 4, desc: 'Legendary bait! +8s, max assist & 2x Cash!' }
     ];
 
     const XP_THRESHOLDS = [0, 150, 350, 650, 1000, 1450, 2000];
@@ -2175,43 +2750,45 @@
       }
     };
 
-    // Load persisted state if exists
+    // Always start fresh on page load; progress is only saved for logged-in members
     try {
-      const saved = localStorage.getItem('ratemon_save_v2');
-      if (saved) {
-        Object.assign(state, JSON.parse(saved));
-      } else {
-        const legacy = localStorage.getItem('ratemon_save_v1');
-        if (legacy) {
-          const parsed = JSON.parse(legacy);
-          Object.assign(state, parsed);
-          state.trainerLvl = getLevelForXp(state.trainerXp || 0);
-        }
+      localStorage.removeItem('ratemon_save_v1');
+      localStorage.removeItem('ratemon_save_v2');
+      sessionStorage.removeItem('ratemon_guest_name');
+    } catch (e) { }
+
+    window.resetStateToFresh = function () {
+      state.playerPos = { lat: 40.7580, lng: -73.9855 };
+      state.money = 50;
+      state.pizzaCount = 20;
+      state.bagelCount = 1;
+      state.becCount = 2;
+      state.brieCount = 0;
+      state.platterCount = 0;
+      state.selectedBait = 'pizza';
+      state.trainerLvl = 1;
+      state.trainerXp = 0;
+      state.stealPenaltyEnabled = true;
+      state.tutorialSeen = false;
+      state.caughtRats = {};
+      state.stats = { totalCaught: 0, pizzaThrown: 0, highestCp: 0 };
+      updateHud();
+      if (typeof renderZoneOverlays === 'function' && map) {
+        state.mapMarkers.player.setLatLng([state.playerPos.lat, state.playerPos.lng]);
+        map.setView([state.playerPos.lat, state.playerPos.lng], 16);
+        renderZoneOverlays();
+        spawnInitialWorld();
       }
-    } catch (e) {
-      console.log('Using fresh game state');
-    }
+    };
 
     function saveState() {
-      try {
-        localStorage.setItem('ratemon_save_v2', JSON.stringify({
-          money: state.money,
-          pizzaCount: state.pizzaCount,
-          bagelCount: state.bagelCount,
-          becCount: state.becCount,
-          brieCount: state.brieCount,
-          platterCount: state.platterCount,
-          trainerLvl: state.trainerLvl,
-          trainerXp: state.trainerXp,
-          stealPenaltyEnabled: state.stealPenaltyEnabled,
-          tutorialSeen: state.tutorialSeen,
-          caughtRats: state.caughtRats,
-          stats: state.stats
-        }));
-      } catch (e) {}
+      // Only persist progress when logged in as a member with an account
+      if (window.gameUser && !window.gameUser.isGuest && window.syncProfileToFirestore) {
+        window.syncProfileToFirestore(state);
+      }
     }
 
-    window.loadCloudSave = function(cloudData) {
+    window.loadCloudSave = function (cloudData) {
       if (!cloudData) return;
       if (cloudData.trainerXp !== undefined) state.trainerXp = cloudData.trainerXp;
       state.trainerLvl = cloudData.trainerLvl || getLevelForXp(state.trainerXp);
@@ -2228,7 +2805,6 @@
       saveState();
       updateHud();
       renderZoneOverlays();
-      showToast("☁️ Loaded game progress from Firestore!");
     };
 
     function getBaitObj(id) {
@@ -2255,7 +2831,7 @@
           this.ctx = new AudioContext();
         }
         if (this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
+          this.ctx.resume().catch(() => { });
         }
       },
       tone(freqStart, freqEnd, dur, type = 'sine', vol = 0.2, delay = 0) {
@@ -2371,7 +2947,241 @@
       playLockedZone() {
         this.tone(155, 135, 0.12, 'sawtooth', 0.16, 0);
         this.tone(135, 110, 0.16, 'sawtooth', 0.16, 0.14);
+      },
+      playSprayPaint() {
+        this.noiseBurst(0.28, 2600, 0.16, 0);
+        this.noiseBurst(0.28, 3100, 0.14, 0.22);
+        this.noiseBurst(0.24, 3600, 0.12, 0.44);
       }
+    };
+
+    /* ==========================================================
+       GRAFFITI SPRAY-PAINT TRANSITION ANIMATION
+       (Directional Zig-Zag Aerosol Strokes + Stippled Blobs + Live Drips)
+       ========================================================== */
+    window.playGraffitiTransition = function (onCovered) {
+      const canvas = document.getElementById('graffiti-transition-canvas');
+      if (!canvas) { if (onCovered) onCovered(); return; }
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width = window.innerWidth;
+      const H = canvas.height = window.innerHeight;
+      canvas.style.display = 'block';
+      canvas.style.opacity = '1';
+      canvas.style.transition = 'none';
+      ctx.clearRect(0, 0, W, H);
+
+      AudioEngine.playSprayPaint();
+
+      // Pre-render textured aerosol brush stamps with organic blob + stippled overspray
+      function createSprayStamp(color, radius, gritty) {
+        const size = radius * 2;
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+
+        // Soft feathered airbrush core
+        const grad = octx.createRadialGradient(radius, radius, radius * 0.08, radius, radius, radius * 0.72);
+        grad.addColorStop(0, color);
+        grad.addColorStop(0.55, color);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        octx.globalAlpha = gritty ? 0.42 : 0.62;
+        octx.fillStyle = grad;
+        octx.beginPath();
+        octx.arc(radius, radius, radius * 0.75, 0, Math.PI * 2);
+        octx.fill();
+
+        // Irregular organic paint blobs inside the core
+        octx.fillStyle = color;
+        for (let b = 0; b < 14; b++) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.random() * radius * 0.42;
+          const br = radius * (0.12 + Math.random() * 0.2);
+          octx.globalAlpha = 0.28 + Math.random() * 0.35;
+          octx.beginPath();
+          octx.ellipse(
+            radius + Math.cos(ang) * dist,
+            radius + Math.sin(ang) * dist,
+            br,
+            br * (0.65 + Math.random() * 0.6),
+            Math.random() * Math.PI,
+            0, Math.PI * 2
+          );
+          octx.fill();
+        }
+
+        // Dense stippled aerosol overspray droplets around the perimeter
+        const speckleCount = gritty ? 520 : 280;
+        for (let i = 0; i < speckleCount; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.pow(Math.random(), gritty ? 0.55 : 0.72) * radius;
+          const sx = radius + Math.cos(ang) * dist;
+          const sy = radius + Math.sin(ang) * dist;
+          const sr = 0.7 + Math.random() * (gritty ? 2.6 : 1.9);
+          octx.globalAlpha = (1 - dist / radius) * (0.5 + Math.random() * 0.5);
+          octx.fillRect(sx, sy, sr, sr);
+        }
+        return off;
+      }
+
+      // Build 3 choreographed zig-zag spray passes inspired by real aerosol wall wipes
+      const palettes = [
+        { base: '#1ca6d6', accent: '#f21b1b', highlight: '#ffffff' },
+        { base: '#f21b1b', accent: '#fccc0a', highlight: '#ffffff' },
+        { base: '#fccc0a', accent: '#0039a6', highlight: '#ffffff' }
+      ];
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+
+      const baseR = Math.max(95, Math.min(W, H) * 0.17);
+      const accentR = Math.max(75, Math.min(W, H) * 0.13);
+      const hiR = Math.max(42, Math.min(W, H) * 0.065);
+
+      const stamps = {
+        base: [createSprayStamp(pal.base, baseR, true), createSprayStamp(pal.base, baseR, false)],
+        accent: [createSprayStamp(pal.accent, accentR, true), createSprayStamp(pal.accent, accentR, false)],
+        highlight: [createSprayStamp(pal.highlight, hiR, false), createSprayStamp(pal.highlight, hiR, true)]
+      };
+
+      // Helper to build a zig-zag polyline across the viewport
+      function makeZigZag(rows, yStart, yEnd, flip) {
+        const pts = [];
+        for (let r = 0; r <= rows; r++) {
+          const y = yStart + (yEnd - yStart) * (r / rows);
+          const leftX = -baseR * 0.4;
+          const rightX = W + baseR * 0.4;
+          const goingRight = (r % 2 === 0) !== flip;
+          pts.push({ x: goingRight ? leftX : rightX, y: y + (Math.random() - 0.5) * 28 });
+          pts.push({ x: goingRight ? rightX : leftX, y: y + (Math.random() - 0.5) * 28 });
+        }
+        return pts;
+      }
+
+      const passes = [
+        { key: 'base', color: pal.base, pts: makeZigZag(5, -baseR * 0.2, H + baseR * 0.2, false), startFrame: 0, endFrame: 22, stepPx: 26, dripChance: 0.08 },
+        { key: 'accent', color: pal.accent, pts: makeZigZag(3, H * 0.04, H * 0.72, true), startFrame: 12, endFrame: 30, stepPx: 24, dripChance: 0.14 },
+        { key: 'highlight', color: pal.highlight, pts: makeZigZag(2, H * 0.14, H * 0.48, false), startFrame: 22, endFrame: 35, stepPx: 18, dripChance: 0.10 }
+      ];
+
+      // Precompute total path lengths for each pass
+      passes.forEach(p => {
+        p.segLens = [];
+        p.totalLen = 0;
+        for (let i = 0; i < p.pts.length - 1; i++) {
+          const len = Math.hypot(p.pts[i + 1].x - p.pts[i].x, p.pts[i + 1].y - p.pts[i].y);
+          p.segLens.push(len);
+          p.totalLen += len;
+        }
+        p.drawnDist = 0;
+      });
+
+      function samplePath(pass, dist) {
+        let acc = 0;
+        for (let i = 0; i < pass.segLens.length; i++) {
+          const seg = pass.segLens[i];
+          if (acc + seg >= dist || i === pass.segLens.length - 1) {
+            const t = seg > 0 ? Math.min(1, Math.max(0, (dist - acc) / seg)) : 0;
+            return {
+              x: pass.pts[i].x + (pass.pts[i + 1].x - pass.pts[i].x) * t,
+              y: pass.pts[i].y + (pass.pts[i + 1].y - pass.pts[i].y) * t
+            };
+          }
+          acc += seg;
+        }
+        return pass.pts[pass.pts.length - 1];
+      }
+
+      // Live gravity drips that grow downward frame by frame
+      const drips = [];
+      let frame = 0;
+      const totalFrames = 46;
+      let coveredCalled = false;
+
+      function step() {
+        frame++;
+
+        passes.forEach(pass => {
+          if (frame < pass.startFrame || frame > pass.endFrame) return;
+          const progress = Math.min(1, (frame - pass.startFrame + 1) / (pass.endFrame - pass.startFrame + 1));
+          const targetDist = pass.totalLen * progress;
+
+          while (pass.drawnDist < targetDist) {
+            const pt = samplePath(pass, pass.drawnDist);
+            const stampArr = stamps[pass.key];
+            const stamp = stampArr[Math.floor(Math.random() * stampArr.length)];
+            const scale = 0.85 + Math.random() * 0.35;
+            const rot = Math.random() * Math.PI * 2;
+
+            ctx.save();
+            ctx.translate(pt.x + (Math.random() - 0.5) * 14, pt.y + (Math.random() - 0.5) * 14);
+            ctx.rotate(rot);
+            ctx.globalAlpha = 0.88;
+            ctx.drawImage(stamp, -stamp.width * scale * 0.5, -stamp.height * scale * 0.5, stamp.width * scale, stamp.height * scale);
+            ctx.restore();
+
+            // Spawn animated wet gravity drips
+            if (Math.random() < pass.dripChance && drips.length < 32 && pt.x > 20 && pt.x < W - 20) {
+              drips.push({
+                x: pt.x + (Math.random() - 0.5) * 30,
+                y: pt.y + 15,
+                len: 0,
+                maxLen: 75 + Math.random() * (H * 0.36),
+                speed: 5 + Math.random() * 8,
+                width: 3.5 + Math.random() * 6.5,
+                color: pass.color
+              });
+            }
+            pass.drawnDist += pass.stepPx;
+          }
+        });
+
+        // Animate all active wet drips running down the screen
+        drips.forEach(d => {
+          if (d.len >= d.maxLen) return;
+          const prevY = d.y + d.len;
+          d.len = Math.min(d.maxLen, d.len + d.speed);
+          const nextY = d.y + d.len;
+          ctx.save();
+          ctx.globalAlpha = 0.92;
+          ctx.strokeStyle = d.color;
+          ctx.fillStyle = d.color;
+          ctx.lineWidth = d.width;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(d.x, prevY);
+          ctx.lineTo(d.x, nextY);
+          ctx.stroke();
+          // Teardrop bead at tip of drip
+          ctx.beginPath();
+          ctx.arc(d.x, nextY, d.width * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Reveal map underneath right as the base + accent passes finish covering the screen
+        if (frame === 28 && !coveredCalled) {
+          coveredCalled = true;
+          if (onCovered) onCovered();
+        }
+
+        if (frame < totalFrames) {
+          requestAnimationFrame(step);
+        } else {
+          if (!coveredCalled) {
+            coveredCalled = true;
+            if (onCovered) onCovered();
+          }
+          setTimeout(() => {
+            canvas.style.transition = 'opacity 0.45s ease-out';
+            canvas.style.opacity = '0';
+            setTimeout(() => {
+              canvas.style.display = 'none';
+              ctx.clearRect(0, 0, W, H);
+            }, 470);
+          }, 140);
+        }
+      }
+
+      requestAnimationFrame(step);
     };
 
     /* ==========================================================
@@ -2381,11 +3191,11 @@
     let encounterMap = null;
 
     function getZoneForCoords(lat, lng) {
-      return NYC_ZONES.find(z => z.match(lat, lng)) || NYC_ZONES[NYC_ZONES.length - 1];
+      return NYC_ZONES.find(z => z.match(lat, lng)) || null;
     }
 
     function isZoneUnlocked(zone) {
-      return state.trainerLvl >= zone.reqLvl;
+      return !!zone && state.trainerLvl >= zone.reqLvl;
     }
 
     function getUnlockedAndAdjacentBounds() {
@@ -2452,23 +3262,27 @@
       NYC_ZONES.forEach(zone => {
         const unlocked = isZoneUnlocked(zone);
         if (!unlocked) {
-          const rect = L.rectangle(zone.bounds, {
-            color: '#ee352e',
-            weight: 2,
-            dashArray: '6, 6',
-            fillColor: '#121316',
-            fillOpacity: 0.58,
+          const poly = L.polygon(zone.poly || zone.bounds, {
+            color: '#ea3800',
+            weight: 3,
+            opacity: 0.95,
+            lineJoin: 'round',
+            fillColor: '#ea3800',
+            fillOpacity: 0.65,
             interactive: false
           }).addTo(map);
-          state.mapMarkers.zoneLayers.push(rect);
+          state.mapMarkers.zoneLayers.push(poly);
 
           const lockIcon = L.divIcon({
             className: 'custom-zone-lock',
-            html: `<div class="zone-lock-marker">🔒 ${zone.name.split('&')[0].trim()} (LVL ${zone.reqLvl})</div>`,
-            iconSize: [180, 28],
-            iconAnchor: [90, 14]
+            html: `<div class="zone-lock-marker">
+              <div class="zone-lock-title">🔒 LOCKED</div>
+              <div class="zone-lock-sub">${zone.name.split('&')[0].trim()} • LVL ${zone.reqLvl}</div>
+            </div>`,
+            iconSize: [210, 58],
+            iconAnchor: [105, 29]
           });
-          const lockMarker = L.marker(zone.center, { icon: lockIcon }).addTo(map);
+          const lockMarker = L.marker(zone.center, { icon: lockIcon, zIndexOffset: 900 }).addTo(map);
           lockMarker.on('click', () => {
             AudioEngine.playLockedZone();
             showToast(`🔒 ${zone.name} requires LVL ${zone.reqLvl} (${zone.rank})!`);
@@ -2503,18 +3317,32 @@
 
       const playerIcon = L.divIcon({
         className: 'custom-player-pin',
-        html: `<div class="player-marker-wrap" id="player-pin-el">🧢</div>`,
-        iconSize: [44, 44],
-        iconAnchor: [22, 22]
+        html: `<div class="player-pin-svg-wrap" id="player-pin-el">
+          <img src="assets/player-pin.png" alt="You Are Here" style="width:70px; height:70px; object-fit:contain; position:relative; z-index:2;">
+        </div>`,
+        iconSize: [70, 76],
+        iconAnchor: [35, 70]
       });
-      state.mapMarkers.player = L.marker([state.playerPos.lat, state.playerPos.lng], { icon: playerIcon }).addTo(map);
+      state.mapMarkers.player = L.marker([state.playerPos.lat, state.playerPos.lng], { icon: playerIcon, zIndexOffset: 500 }).addTo(map);
 
       renderZoneOverlays();
       spawnInitialWorld();
+      updateFocalOverlay();
+
+      map.on('move zoom moveend zoomend', updateFocalOverlay);
 
       map.on('click', (e) => {
         walkTo(e.latlng.lat, e.latlng.lng);
       });
+    }
+
+    function updateFocalOverlay() {
+      if (!map) return;
+      const overlay = document.getElementById('map-focal-overlay');
+      if (!overlay) return;
+      const pt = map.latLngToContainerPoint([state.playerPos.lat, state.playerPos.lng]);
+      overlay.style.setProperty('--px', `${pt.x + 24}px`);
+      overlay.style.setProperty('--py', `${pt.y + 24}px`);
     }
 
     function refocusPlayer() {
@@ -2552,6 +3380,11 @@
         return;
       }
       const targetZone = getZoneForCoords(lat, lng);
+      if (!targetZone) {
+        AudioEngine.playLockedZone();
+        showToast("🌊 Stay on NYC land! You can't patrol in the river.");
+        return;
+      }
       if (!isZoneUnlocked(targetZone)) {
         AudioEngine.playLockedZone();
         showToast(`🔒 ${targetZone.name} is locked! Reach LVL ${targetZone.reqLvl} (${targetZone.rank}) to enter.`);
@@ -2560,6 +3393,7 @@
 
       state.playerPos = { lat, lng };
       state.mapMarkers.player.setLatLng([lat, lng]);
+      updateFocalOverlay();
       AudioEngine.playFootstep();
 
       let closest = NYC_HOTSPOTS[0];
@@ -2621,11 +3455,14 @@
       };
 
       const iconClass = species.rarity === 'Legendary' ? 'rat-marker-wrap legendary' : 'rat-marker-wrap';
+      const markerInner = species.img
+        ? `<img class="rat-marker-img" src="${species.img}" alt="${species.name}">`
+        : (species.avatar.split('')[0] || '🐀');
       const ratIcon = L.divIcon({
         className: 'custom-rat-icon',
-        html: `<div class="${iconClass}" title="${species.name} (CP ${ratInstance.cp})">${species.avatar.split('')[0] || '🐀'}</div>`,
-        iconSize: [52, 52],
-        iconAnchor: [26, 26]
+        html: `<div class="${iconClass}" title="Unknown NYC Creature • Tap to encounter!">${markerInner}</div>`,
+        iconSize: [54, 54],
+        iconAnchor: [27, 27]
       });
 
       const marker = L.marker([ratLat, ratLng], { icon: ratIcon }).addTo(map);
@@ -2649,24 +3486,54 @@
 
       const binIcon = L.divIcon({
         className: 'custom-bin-icon',
-        html: `<div class="bin-marker-wrap" title="${stopNames[index % stopNames.length]}">🗑️</div>`,
-        iconSize: [46, 46],
-        iconAnchor: [23, 23]
+        html: `<div class="bin-marker-wrap" title="${stopNames[index % stopNames.length]}"><img src="assets/map-trash-bin.png" alt="Trash Can"></div>`,
+        iconSize: [54, 54],
+        iconAnchor: [27, 27]
       });
 
       const marker = L.marker([centerLat + offsetLat, centerLng + offsetLng], { icon: binIcon }).addTo(map);
       marker.on('click', () => {
         document.getElementById('trash-stop-name').innerText = stopNames[index % stopNames.length];
         openSheet('stop-sheet');
+        openTrashStopModal();
       });
 
       state.mapMarkers.trashStops.push(marker);
     }
 
+    let lastScanAt = 0;
+    const SCAN_COOLDOWN_MS = 20000;
+    const MAX_NEARBY_RATS = 6;
+    const trashCooldowns = {};
+    const TRASH_COOLDOWN_MS = 45000;
+
     function triggerRadarScan() {
+      const now = Date.now();
+      const remaining = Math.ceil((SCAN_COOLDOWN_MS - (now - lastScanAt)) / 1000);
+      if (remaining > 0) {
+        AudioEngine.playLockedZone();
+        showToast(`📡 Radar recharging! Wait ${remaining}s before scanning again.`);
+        return;
+      }
+
+      // Count active rats currently near the player
+      const nearbyCount = state.mapMarkers.rats.filter(m => {
+        if (!map.hasLayer(m)) return false;
+        const ll = m.getLatLng();
+        return Math.hypot(ll.lat - state.playerPos.lat, ll.lng - state.playerPos.lng) < 0.006;
+      }).length;
+
+      if (nearbyCount >= MAX_NEARBY_RATS) {
+        AudioEngine.playLockedZone();
+        showToast(`📡 Area already has ${nearbyCount} rats! Catch some or walk to a new block.`);
+        return;
+      }
+
+      lastScanAt = now;
+      const toSpawn = Math.min(3, MAX_NEARBY_RATS - nearbyCount);
       AudioEngine.playRadarPing();
-      showToast("📡 Scanned the subway grid! 3 new rats surfaced!");
-      for (let i = 0; i < 3; i++) {
+      showToast(`📡 Scanned the subway grid! ${toSpawn} new rat${toSpawn > 1 ? 's' : ''} surfaced!`);
+      for (let i = 0; i < toSpawn; i++) {
         spawnSingleRatNear(state.playerPos.lat, state.playerPos.lng);
       }
     }
@@ -2684,9 +3551,17 @@
 
       AudioEngine.playRatAppear(ratInstance.species.rarity);
 
-      document.getElementById('encounter-avatar').innerText = ratInstance.species.avatar;
-      document.getElementById('encounter-name').innerText = ratInstance.species.name.toUpperCase();
-      document.getElementById('encounter-stats').innerText = `CP ${ratInstance.cp} • Borough: ${ratInstance.species.borough} (${ratInstance.species.rarity})`;
+      const avatarEl = document.getElementById('encounter-avatar');
+      const ringEl = document.getElementById('target-ring');
+      if (ratInstance.species.img) {
+        avatarEl.innerHTML = `<img class="encounter-creature-img" src="${ratInstance.species.img}" alt="${ratInstance.species.name}">`;
+        if (ringEl) ringEl.style.display = 'none';
+      } else {
+        avatarEl.innerText = ratInstance.species.avatar;
+        if (ringEl) ringEl.style.display = 'block';
+      }
+      document.getElementById('encounter-name').innerText = ratInstance.species.name;
+      document.getElementById('encounter-stats').innerText = `CP ${ratInstance.cp} • ${ratInstance.species.borough} (${ratInstance.species.rarity})`;
 
       // Auto-select an available bait if current is 0
       if (getBaitCount(state.selectedBait) <= 0) {
@@ -2706,15 +3581,15 @@
         const count = getBaitCount(b.id);
         const pill = document.createElement('div');
         pill.className = `ammo-pill ${state.selectedBait === b.id ? 'active' : ''} ${count <= 0 ? 'empty' : ''}`;
-        pill.innerHTML = `<span>${b.icon} ${b.name.split(' ')[0]} (${count})</span>`;
+        pill.innerHTML = `<img class="bait-pill-img" src="${b.img}" alt="${b.name}"><span>${b.name.split(' ')[0]} (${count})</span>`;
         pill.title = b.desc;
         pill.onclick = () => selectBait(b.id);
         wrap.appendChild(pill);
       });
 
       const cur = getBaitObj(state.selectedBait);
-      document.getElementById('projectile-icon').innerText = cur.icon;
-      document.getElementById('encounter-bait-badge-icon').innerText = cur.icon;
+      document.getElementById('projectile-icon').innerHTML = `<img class="throw-proj-img" src="${cur.img}" alt="${cur.name}">`;
+      document.getElementById('encounter-bait-badge-icon').src = cur.img;
       document.getElementById('encounter-bait-left').innerText = getBaitCount(cur.id);
       document.getElementById('encounter-money-left').innerText = state.money;
     }
@@ -2791,10 +3666,19 @@
       ["BITE", "SCRAP"]
     ];
 
+    const RARITY_DIFFICULTY = {
+      Common: { label: 'EASY', timeMod: 1.5, chaseGoal: 2, chaseMs: 980, battleDrain: 0.7, battleGain: 9.5, trashCount: 5 },
+      Uncommon: { label: 'MEDIUM', timeMod: 0, chaseGoal: 3, chaseMs: 840, battleDrain: 1.1, battleGain: 8.0, trashCount: 6 },
+      Rare: { label: 'HARD', timeMod: -1.0, chaseGoal: 3, chaseMs: 700, battleDrain: 1.5, battleGain: 7.0, trashCount: 7 },
+      Epic: { label: 'EXTREME', timeMod: -2.0, chaseGoal: 4, chaseMs: 560, battleDrain: 2.0, battleGain: 6.0, trashCount: 8 },
+      Legendary: { label: 'LEGENDARY', timeMod: -2.5, chaseGoal: 5, chaseMs: 430, battleDrain: 2.6, battleGain: 5.5, trashCount: 10 }
+    };
+
     function launchMiniGame(rat, baitObj) {
       cleanupMiniGame();
       AudioEngine.playMiniGameStart();
 
+      const diff = RARITY_DIFFICULTY[rat.species.rarity] || RARITY_DIFFICULTY.Common;
       const overlay = document.getElementById('minigame-overlay');
       const titleEl = document.getElementById('mg-title');
       const descEl = document.getElementById('mg-desc');
@@ -2804,9 +3688,10 @@
 
       if (baitObj.assistLevel > 0) {
         assistEl.style.display = 'block';
-        assistEl.innerText = `${baitObj.icon} ${baitObj.name} Boost: +${baitObj.timeBonus}s & Assist Lv.${baitObj.assistLevel}`;
+        assistEl.innerText = `${diff.label} (${rat.species.rarity}) • ${baitObj.icon} +${baitObj.timeBonus}s Assist Lv.${baitObj.assistLevel}`;
       } else {
-        assistEl.style.display = 'none';
+        assistEl.style.display = 'block';
+        assistEl.innerText = `Difficulty: ${diff.label} (${rat.species.rarity})`;
       }
 
       const games = ['chase', 'wordhunt', 'trivia', 'battle', 'cleanup'];
@@ -2836,7 +3721,7 @@
       };
 
       function startCountdown(seconds) {
-        let timeLeft = seconds + baitObj.timeBonus;
+        let timeLeft = Math.max(4.5, seconds + diff.timeMod + baitObj.timeBonus);
         timerEl.innerText = `${timeLeft.toFixed(1)}s`;
         timerInterval = setInterval(() => {
           timeLeft -= 0.1;
@@ -2853,7 +3738,7 @@
 
       if (chosen === 'chase') {
         // MINI-GAME 1: CATCH THE RAT
-        const goal = baitObj.assistLevel >= 3 ? 2 : 3;
+        const goal = Math.max(2, diff.chaseGoal - (baitObj.assistLevel >= 3 ? 1 : 0));
         let hits = 0;
         titleEl.innerText = "🎯 CATCH THE RAT";
         descEl.innerText = `Tap the darting rat ${goal} times before it escapes! (0/${goal})`;
@@ -2862,7 +3747,9 @@
         arena.className = 'mg-chase-arena';
         const ratBtn = document.createElement('div');
         ratBtn.className = 'mg-chase-rat';
-        ratBtn.innerText = rat.species.avatar;
+        ratBtn.innerHTML = rat.species.img
+          ? `<img src="${rat.species.img}" style="width:58px; height:58px; object-fit:contain; pointer-events:none;">`
+          : rat.species.avatar;
         arena.appendChild(ratBtn);
         bodyEl.appendChild(arena);
 
@@ -2873,7 +3760,7 @@
           ratBtn.style.top = `${10 + Math.random() * maxY}px`;
         }
         setTimeout(moveRat, 20);
-        const speedMs = Math.max(480, 900 - (rat.species.rarity === 'Legendary' ? 220 : 0) + baitObj.assistLevel * 140);
+        const speedMs = Math.max(360, diff.chaseMs + baitObj.assistLevel * 120);
         gameExtraInterval = setInterval(moveRat, speedMs);
 
         ratBtn.onclick = (e) => {
@@ -3043,14 +3930,16 @@
         descEl.innerText = `Rapidly tap to overpower ${rat.species.name}!`;
 
         let power = baitObj.assistLevel * 10;
-        const clickGain = 7 + baitObj.assistLevel * 2;
+        const clickGain = diff.battleGain + baitObj.assistLevel * 2;
         let taps = 0;
 
         const ratHero = document.createElement('div');
         ratHero.style.fontSize = '3.6rem';
         ratHero.style.margin = '4px 0';
         ratHero.style.transition = 'transform 0.06s';
-        ratHero.innerText = rat.species.avatar;
+        ratHero.innerHTML = rat.species.img
+          ? `<img src="${rat.species.img}" style="height:96px; width:auto; object-fit:contain;">`
+          : rat.species.avatar;
 
         const barWrap = document.createElement('div');
         barWrap.className = 'mg-battle-bar-wrap';
@@ -3063,9 +3952,9 @@
         tapBtn.className = 'mg-battle-tap-btn';
         tapBtn.innerText = `⚡ TAP TO BATTLE! (${Math.round(power)}%)`;
 
-        // Rat pushes back slightly over time
+        // Rat pushes back slightly over time (scaled by rarity)
         gameExtraInterval = setInterval(() => {
-          power = Math.max(0, power - 1.2);
+          power = Math.max(0, power - diff.battleDrain);
           barFill.style.width = `${power}%`;
           tapBtn.innerText = `⚡ TAP TO BATTLE! (${Math.round(power)}%)`;
         }, 180);
@@ -3091,7 +3980,7 @@
 
       else {
         // MINI-GAME 5: CLEAN THE STREETS
-        const totalTrash = Math.max(4, 7 - (baitObj.assistLevel >= 2 ? 2 : 0));
+        const totalTrash = Math.max(4, diff.trashCount - (baitObj.assistLevel >= 2 ? 2 : 0));
         let cleaned = 0;
         titleEl.innerText = "🧹 CLEAN THE STREETS";
         descEl.innerText = `Sweep up all ${totalTrash} pieces of litter to lure & catch the rat! (0/${totalTrash})`;
@@ -3254,7 +4143,7 @@
         row.className = 'store-item';
         row.innerHTML = `
           <div class="store-item-left">
-            <div class="store-icon">${item.icon}</div>
+            <div class="store-icon"><img class="store-bait-img" src="${item.img}" alt="${item.name}"></div>
             <div>
               <div class="store-name">${item.name}<span class="rarity-tag rarity-${item.rarity}">${item.rarity}</span></div>
               <div class="store-desc">${item.desc} • Owned: <strong>${owned}</strong></div>
@@ -3286,6 +4175,17 @@
     }
 
     function spinTrashCan() {
+      const stopName = document.getElementById('trash-stop-name').innerText || 'NYC Trash Can';
+      const now = Date.now();
+      const lastUsed = trashCooldowns[stopName] || 0;
+      const remaining = Math.ceil((TRASH_COOLDOWN_MS - (now - lastUsed)) / 1000);
+      if (remaining > 0) {
+        AudioEngine.playLockedZone();
+        showToast(`🗑️ ${stopName} is empty! Wait ${remaining}s or check another bin.`);
+        return;
+      }
+
+      trashCooldowns[stopName] = now;
       AudioEngine.playTrashRummage();
       // Garbage can: mostly common pizza & small change; rare foods are much harder!
       const pizzaFound = Math.floor(Math.random() * 3) + 2; // 2-4 common slices
@@ -3379,7 +4279,7 @@
 
     let tutorialStepIdx = 0;
 
-    window.maybeShowTutorial = function() {
+    window.maybeShowTutorial = function () {
       if (!state.tutorialSeen) {
         tutorialStepIdx = 0;
         renderTutorialStep();
@@ -3452,9 +4352,12 @@
 
         const card = document.createElement('div');
         card.className = `rat-card ${isCaught ? '' : 'locked'}`;
+        const avatarMarkup = isCaught
+          ? (spec.img ? `<img class="ratdex-creature-img" src="${spec.img}" alt="${spec.name}">` : `<div class="card-avatar">${spec.avatar}</div>`)
+          : `<div class="card-avatar">❓</div>`;
         card.innerHTML = `
           ${isCaught ? `<div class="card-count">x${caughtData.count}</div>` : ''}
-          <div class="card-avatar">${isCaught ? spec.avatar : '❓'}</div>
+          ${avatarMarkup}
           <div class="card-name">${isCaught ? spec.name : 'Unknown Scurrier'}</div>
           <div class="card-cp">${isCaught ? `Top CP ${caughtData.maxCp}` : '---'}</div>
           <div class="card-borough">📍 ${spec.borough} (${spec.rarity})</div>
@@ -3490,7 +4393,25 @@
       showToast(state.stealPenaltyEnabled ? "⚠️ Street Risk Penalties: ON" : "🛡️ Street Risk Penalties: OFF");
     }
 
+    const TRASH_BACKGROUNDS = [
+      'assets/trash-bg-alley.jpg',
+      'assets/trash-bg-wall.webp',
+      'assets/trash-bg-subway.jpg',
+      'assets/trash-bg-brick.jpg',
+      'assets/trash-bg-tunnel.jpg'
+    ];
+    let lastTrashBgIdx = -1;
+
     function openTrashStopModal() {
+      let idx = Math.floor(Math.random() * TRASH_BACKGROUNDS.length);
+      if (idx === lastTrashBgIdx && TRASH_BACKGROUNDS.length > 1) {
+        idx = (idx + 1) % TRASH_BACKGROUNDS.length;
+      }
+      lastTrashBgIdx = idx;
+      const sheet = document.getElementById('stop-sheet');
+      if (sheet) {
+        sheet.style.setProperty('--trash-bg', `url('${TRASH_BACKGROUNDS[idx]}')`);
+      }
       openSheet('stop-sheet');
     }
 
@@ -3511,10 +4432,83 @@
       }, 2800);
     }
 
+    /* ==========================================================
+       BACKGROUND MUSIC & AUDIO SETTINGS
+       ========================================================== */
+    state.musicEnabled = true;
+    state.musicVolume = 0.40; // Default 40%
+
+    function initBackgroundMusic() {
+      const bgm = document.getElementById('bgm-audio');
+      if (!bgm) return;
+      bgm.volume = state.musicVolume;
+
+      const tryPlay = () => {
+        if (state.musicEnabled && bgm.paused) {
+          bgm.volume = state.musicVolume;
+          bgm.play().catch(() => { });
+        }
+      };
+      // Start smoothly on first user interaction
+      window.addEventListener('pointerdown', tryPlay, { once: true });
+      window.addEventListener('keydown', tryPlay, { once: true });
+    }
+
+    function updateAudioUI() {
+      const bgmBtn = document.getElementById('bgm-toggle-btn');
+      const sfxBtn = document.getElementById('sfx-toggle-btn');
+      const slider = document.getElementById('bgm-vol-slider');
+      const label = document.getElementById('bgm-vol-label');
+      const fab = document.querySelector('.sound-btn');
+
+      if (bgmBtn) {
+        bgmBtn.innerText = state.musicEnabled ? 'ON' : 'OFF';
+        bgmBtn.style.background = state.musicEnabled ? 'rgba(0,147,60,0.45)' : 'rgba(255,255,255,0.12)';
+      }
+      if (sfxBtn) {
+        sfxBtn.innerText = state.soundEnabled ? 'ON' : 'OFF';
+        sfxBtn.style.background = state.soundEnabled ? 'rgba(0,147,60,0.45)' : 'rgba(255,255,255,0.12)';
+      }
+      if (slider) slider.value = Math.round(state.musicVolume * 100);
+      if (label) label.innerText = `${Math.round(state.musicVolume * 100)}%`;
+      if (fab) fab.innerText = (state.musicEnabled || state.soundEnabled) ? '🔊' : '🔇';
+    }
+
+    function openAudioSettings() {
+      updateAudioUI();
+      openSheet('audio-sheet');
+    }
+
+    function toggleMusic() {
+      state.musicEnabled = !state.musicEnabled;
+      const bgm = document.getElementById('bgm-audio');
+      if (bgm) {
+        if (state.musicEnabled) {
+          bgm.volume = state.musicVolume;
+          bgm.play().catch(() => { });
+        } else {
+          bgm.pause();
+        }
+      }
+      updateAudioUI();
+    }
+
+    function setMusicVolume(val) {
+      const pct = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      state.musicVolume = pct / 100;
+      const bgm = document.getElementById('bgm-audio');
+      if (bgm) {
+        bgm.volume = state.musicVolume;
+        if (pct > 0 && state.musicEnabled && bgm.paused) {
+          bgm.play().catch(() => { });
+        }
+      }
+      updateAudioUI();
+    }
+
     function toggleAudio() {
       state.soundEnabled = !state.soundEnabled;
-      const btn = document.querySelector('.sound-btn');
-      btn.innerText = state.soundEnabled ? '🔊' : '🔇';
+      updateAudioUI();
       showToast(state.soundEnabled ? "Audio FX unmuted" : "Audio FX muted");
     }
 
@@ -3522,8 +4516,10 @@
     window.addEventListener('DOMContentLoaded', () => {
       initMap();
       updateHud();
+      initBackgroundMusic();
+      updateAudioUI();
     });
   </script>
 </body>
-</html>
 
+</html>
